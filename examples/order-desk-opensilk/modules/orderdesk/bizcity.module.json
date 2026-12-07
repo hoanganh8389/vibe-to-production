@@ -1,0 +1,25 @@
+{
+  "contract": "bizcity_module@1",
+  "id": "orderdesk.orders",
+  "key": "orderdesk",
+  "kind": "module",
+  "version": "1.0.0",
+  "label": "Order Desk",
+  "description": "Order book: create, confirm, cancel, daily revenue.",
+  "owners": [
+    "@order-desk"
+  ],
+  "standard": "^1.0",
+  "requires": {
+    "capabilities": []
+  },
+  "actions": [
+    "orderdesk.product.list",
+    "orderdesk.customer.list",
+    "orderdesk.order.list",
+    "orderdesk.order.create",
+    "orderdesk.order.confirm",
+    "orderdesk.order.cancel",
+    "orderdesk.report.daily"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "vtp_traceability@0",
+  "note": "Sidecar. The BusinessSpec (clone_everything_spec@2) is not changed; this file says where each claim was read in the source repository and how sure we are.",
+  "target": "../..",
+  "business_doc": "business-doc.md",
+  "claims": [
+    { "id": "BR-1", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["server.js:44-47", "server.js:100"],
+      "note": "The total formula is observed. The bounds on quantity and discount are NOT in the source: they are a TO-BE correction the owner approved (defect D3)." },
+    { "id": "BR-2", "status": "observed", "refs": ["server.js:93-95"] },
+    { "id": "BR-3", "status": "observed", "refs": ["server.js:116"] },
+    { "id": "BR-4", "status": "observed", "refs": ["server.js:133-136"] },
+    { "id": "BR-5", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["public/app.js:40-41", "server.js:121-129"],
+      "note": "Inferred from the screen (the button is hidden from staff) and contradicted by the server, which lets anyone cancel. The owner confirmed the screen shows the intended rule." },
+    { "id": "roles", "status": "observed", "refs": ["db/schema.sql:4"] },
+    { "id": "entity:Order", "status": "observed", "refs": ["db/schema.sql:8-12"] },
+    { "id": "entity:Order line", "status": "observed", "refs": ["db/schema.sql:13-16"] },
+    { "id": "AT-1", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["vtp/gates.json:1"], "runs_as": "AT-01" },
+    { "id": "AT-2", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["vtp/gates.json:1"], "runs_as": "AT-02" },
+    { "id": "AT-3", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["vtp/gates.json:1"], "runs_as": "AT-03" },
+    { "id": "AT-4", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["db/seed.sql:4-8"], "runs_as": "AT-04" },
+    { "id": "AT-5", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["vtp/gates.json:1"], "runs_as": "AT-05" },
+    { "id": "AT-6", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["vtp/gates.json:1"], "runs_as": "AT-06" },
+    { "id": "AT-7", "status": "human-approved", "approved_by": "fixture author (synthetic)", "refs": ["vtp/gates.json:1"], "runs_as": "AT-07" }
+  ],
+  "unknown": [
+    "Whether order codes may be reused after a deletion: the app counts rows to build the next code (server.js:49-52) and never deletes, so the question has not come up.",
+    "Retention of cancelled orders and of the cancel reason."
+  ]
+}

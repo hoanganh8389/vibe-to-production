@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Desk - Sổ đơn hàng</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="logo">OD</span> Order Desk <small>Sổ đơn hàng</small></div>
+    <div id="who" class="who"></div>
+  </header>
+
+  <main>
+    <section id="login" class="card narrow">
+      <h1>Đăng nhập</h1>
+      <form id="login-form">
+        <label>Tên đăng nhập <input name="username" autocomplete="username" required></label>
+        <label>Mật khẩu <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Vào sổ</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="desk" hidden>
+      <div class="grid">
+        <div class="card">
+          <h2>Tạo đơn mới</h2>
+          <form id="order-form">
+            <label>Khách hàng <select name="customer_id" id="customer"></select></label>
+            <div id="lines"></div>
+            <label>Giảm giá (%) <input name="discount_pct" id="discount" type="number" value="0"></label>
+            <p class="total">Tạm tính: <strong id="preview">0 đ</strong></p>
+            <button class="primary" type="submit">Lưu đơn nháp</button>
+            <p id="order-error" class="error" role="alert"></p>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Doanh thu theo ngày</h2>
+          <table id="report"><thead><tr><th>Ngày</th><th>Số đơn</th><th class="num">Doanh thu</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <h2>Danh sách đơn</h2>
+          <input id="search" placeholder="Tìm mã đơn hoặc khách…" aria-label="Tìm đơn">
+        </div>
+        <table id="orders">
+          <thead><tr><th>Mã</th><th>Khách hàng</th><th>Trạng thái</th><th class="num">Giảm</th><th class="num">Tổng tiền</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

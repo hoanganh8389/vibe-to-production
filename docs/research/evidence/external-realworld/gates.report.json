@@ -1,0 +1,94 @@
+{
+  "schema": "vtp_gate_report@0",
+  "gate": "realworld express (external, static only)",
+  "profile": "public example API (package.json says MIT), cloned read-only at 30b68e1 into ../vtp-ref/external/node-express-realworld-example-app next to this repository; its code is never run here",
+  "run": {
+    "at": "2026-12-07T13:57:00.320Z",
+    "where": "LOCAL",
+    "node": "v24.15.0",
+    "platform": "win32 10.0.26300",
+    "base_url": null,
+    "allow_run": false
+  },
+  "source": {
+    "root": "node-express-realworld-example-app",
+    "tracked": true,
+    "commit": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",
+    "dirty": true,
+    "tree_digest": "727c4210f8d585d6d089e7953b181276bb46e0705a8fb60a7fd36d00757154fa"
+  },
+  "verdict": "FAIL",
+  "by_pillar": {
+    "business": "BLOCKED",
+    "technical": "FAIL",
+    "documentation": "PASS",
+    "commercial": "BLOCKED"
+  },
+  "count": {
+    "PASS": 2,
+    "FAIL": 2,
+    "BLOCKED": 1,
+    "NOT_APPLICABLE": 0,
+    "UNKNOWN": 1
+  },
+  "results": [
+    {
+      "id": "EXT-RW-01",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No secret or private key committed in the source tree",
+      "traces": [],
+      "required": true,
+      "status": "FAIL",
+      "detail": "3 secret finding(s): src/app/routes/auth/auth.ts:16, src/app/routes/auth/auth.ts:21, src/app/routes/auth/token.utils.ts:4"
+    },
+    {
+      "id": "EXT-RW-02",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "Every state-changing route shows an authorization check (heuristic: a role or admin guard visible in the route block)",
+      "traces": [],
+      "required": true,
+      "status": "FAIL",
+      "detail": "static signal risk:no-role-check at src/app/routes/article/article.controller.ts:71, src/app/routes/article/article.controller.ts:110, src/app/routes/article/article.controller.ts:129, src/app/routes/article/article.controller.ts:170, src/app/routes/article/article.controller.ts:190, src/app/routes/article/article.controller.ts:210, src/app/routes/article/article.controller.ts:230, src/app/routes/auth/auth.controller.ts:14, src/app/routes/auth/auth.controller.ts:61, src/app/routes/profile/profile.controller.ts:34, src/app/routes/profile/profile.controller.ts:54"
+    },
+    {
+      "id": "EXT-RW-03",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No SQL built by concatenation",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "EXT-RW-04",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Only the author may update an article",
+      "traces": [],
+      "required": true,
+      "status": "UNKNOWN",
+      "detail": "expected result has no approver: an expectation copied from the implementation proves nothing"
+    },
+    {
+      "id": "EXT-RW-05",
+      "pillar": "commercial",
+      "severity": "major",
+      "title": "A license file names the license (package.json alone does not grant terms to a reader of the source)",
+      "traces": [],
+      "required": true,
+      "status": "BLOCKED",
+      "detail": "required evidence is missing: LICENSE"
+    },
+    {
+      "id": "EXT-RW-06",
+      "pillar": "documentation",
+      "severity": "minor",
+      "title": "The README tells a newcomer how to install and start the app",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    }
+  ]
+}

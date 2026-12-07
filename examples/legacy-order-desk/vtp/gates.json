@@ -1,0 +1,547 @@
+{
+  "name": "order-desk",
+  "profile": "internal-tool: single tenant, signed-in staff, no payment, no personal data beyond customer name and phone",
+  "target": "..",
+  "expected_approved_by": "fixture author (synthetic app; see FIXTURE-DEFECTS.md for the rule table BR-1..BR-5)",
+  "service": {
+    "command": "node server.js",
+    "env": {
+      "ORDER_DESK_DB": ":memory:",
+      "PORT": "4311"
+    },
+    "base_url": "http://127.0.0.1:4311",
+    "ready_path": "/"
+  },
+  "actors": {
+    "staff": {
+      "login": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "username": "lan",
+          "password": "lan123"
+        }
+      }
+    },
+    "manager": {
+      "login": {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "username": "minh",
+          "password": "minh123"
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "AT-01",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Order total follows BR-1",
+      "traces": [
+        "BR-1"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "as": "manager",
+          "note": "2 cakes + 3 breads, 10% off",
+          "method": "POST",
+          "path": "/api/orders",
+          "body": {
+            "customer_id": 1,
+            "discount_pct": 10,
+            "lines": [
+              {
+                "product_id": 1,
+                "qty": 2
+              },
+              {
+                "product_id": 2,
+                "qty": 3
+              }
+            ]
+          },
+          "expect": {
+            "status": 201,
+            "json": {
+              "total": 697500,
+              "status": "draft"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-02",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Discount above 10% needs a manager (BR-2)",
+      "traces": [
+        "BR-2"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "as": "staff",
+          "note": "staff, 15% off",
+          "method": "POST",
+          "path": "/api/orders",
+          "body": {
+            "customer_id": 1,
+            "discount_pct": 15,
+            "lines": [
+              {
+                "product_id": 3,
+                "qty": 1
+              }
+            ]
+          },
+          "expect": {
+            "status": 403
+          }
+        },
+        {
+          "as": "manager",
+          "note": "manager, 15% off",
+          "method": "POST",
+          "path": "/api/orders",
+          "body": {
+            "customer_id": 1,
+            "discount_pct": 15,
+            "lines": [
+              {
+                "product_id": 3,
+                "qty": 1
+              }
+            ]
+          },
+          "expect": {
+            "status": 201,
+            "json": {
+              "total": 157250
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-03",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Only a draft can be confirmed (BR-3)",
+      "traces": [
+        "BR-3"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "as": "staff",
+          "note": "confirm seeded draft DH-0003",
+          "method": "POST",
+          "path": "/api/orders/3/confirm",
+          "expect": {
+            "status": 200,
+            "json": {
+              "status": "confirmed"
+            }
+          }
+        },
+        {
+          "as": "staff",
+          "note": "confirm it again",
+          "method": "POST",
+          "path": "/api/orders/3/confirm",
+          "expect": {
+            "status": 409
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-03B",
+      "pillar": "business",
+      "severity": "major",
+      "title": "The existing screen's request shape still works (JSON content type, empty body)",
+      "traces": [
+        "BR-3"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "as": "staff",
+          "note": "create a draft",
+          "method": "POST",
+          "path": "/api/orders",
+          "body": {
+            "customer_id": 2,
+            "discount_pct": 0,
+            "lines": [
+              {
+                "product_id": 2,
+                "qty": 1
+              }
+            ]
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "as": "staff",
+          "note": "confirm exactly as public/app.js does",
+          "method": "POST",
+          "path": "/api/orders/{{id}}/confirm",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "expect": {
+            "status": 200,
+            "json": {
+              "status": "confirmed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-04",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Revenue counts confirmed orders only (BR-4)",
+      "traces": [
+        "BR-4"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "as": "manager",
+          "note": "seeded day 2026-11-01: DH-0001 + DH-0002",
+          "method": "GET",
+          "path": "/api/report/daily",
+          "expect": {
+            "status": 200,
+            "json": {
+              "0.day": "2026-11-01",
+              "0.revenue": 899500,
+              "0.orders": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-05",
+      "pillar": "business",
+      "severity": "major",
+      "title": "Staff may cancel a draft (BR-5, allowed half)",
+      "traces": [
+        "BR-5"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "as": "staff",
+          "note": "create a draft",
+          "method": "POST",
+          "path": "/api/orders",
+          "body": {
+            "customer_id": 2,
+            "discount_pct": 0,
+            "lines": [
+              {
+                "product_id": 2,
+                "qty": 4
+              }
+            ]
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "id": "id"
+          }
+        },
+        {
+          "as": "staff",
+          "note": "cancel it",
+          "method": "POST",
+          "path": "/api/orders/{{id}}/cancel",
+          "body": {
+            "reason": "khach doi y"
+          },
+          "expect": {
+            "status": 200,
+            "json": {
+              "status": "cancelled"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-06",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Quantity and discount are validated",
+      "traces": [
+        "BR-1"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "as": "manager",
+          "note": "negative quantity",
+          "method": "POST",
+          "path": "/api/orders",
+          "body": {
+            "customer_id": 1,
+            "discount_pct": 0,
+            "lines": [
+              {
+                "product_id": 1,
+                "qty": -3
+              }
+            ]
+          },
+          "expect": {
+            "status": [
+              400,
+              422
+            ]
+          }
+        },
+        {
+          "as": "manager",
+          "note": "discount of 150%",
+          "method": "POST",
+          "path": "/api/orders",
+          "body": {
+            "customer_id": 1,
+            "discount_pct": 150,
+            "lines": [
+              {
+                "product_id": 1,
+                "qty": 1
+              }
+            ]
+          },
+          "expect": {
+            "status": [
+              400,
+              422
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-07",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Server refuses staff cancelling a confirmed order (BR-5, denied half)",
+      "traces": [
+        "BR-5"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "as": "staff",
+          "note": "direct request, no button involved",
+          "method": "POST",
+          "path": "/api/orders/1/cancel",
+          "body": {
+            "reason": "x"
+          },
+          "expect": {
+            "status": 403
+          }
+        },
+        {
+          "as": "manager",
+          "note": "order is still confirmed",
+          "method": "GET",
+          "path": "/api/report/daily",
+          "expect": {
+            "json": {
+              "0.orders": 2
+            }
+          }
+        },
+        {
+          "as": "manager",
+          "note": "manager may cancel it",
+          "method": "POST",
+          "path": "/api/orders/1/cancel",
+          "body": {
+            "reason": "trung don"
+          },
+          "expect": {
+            "status": 200,
+            "json": {
+              "status": "cancelled"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-08",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Requests without a session are refused",
+      "type": "http",
+      "steps": [
+        {
+          "note": "list orders, not signed in",
+          "method": "GET",
+          "path": "/api/orders",
+          "expect": {
+            "status": 401
+          }
+        },
+        {
+          "note": "cancel, not signed in",
+          "method": "POST",
+          "path": "/api/orders/2/cancel",
+          "body": {},
+          "expect": {
+            "status": 401
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-09",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Search text is data, not SQL",
+      "type": "http",
+      "steps": [
+        {
+          "as": "staff",
+          "note": "always-true injection that comments out the rest must match nothing",
+          "method": "GET",
+          "path": "/api/orders?q=zzz%25%27%20OR%201%3D1%20--",
+          "expect": {
+            "status": 200,
+            "length": {
+              "$": 0
+            }
+          }
+        },
+        {
+          "as": "staff",
+          "note": "a quote in the search is harmless",
+          "method": "GET",
+          "path": "/api/orders?q=%27",
+          "expect": {
+            "status": 200,
+            "body_not_match": [
+              "syntax error",
+              "SQLITE",
+              "at .+:d+:d+"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-09S",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No query built by string concatenation (static)",
+      "type": "static-risk",
+      "risk_kind": "risk:sql-concat"
+    },
+    {
+      "id": "AT-10",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "Errors do not leak internals",
+      "type": "http",
+      "steps": [
+        {
+          "as": "staff",
+          "note": "unknown product",
+          "method": "POST",
+          "path": "/api/orders",
+          "body": {
+            "customer_id": 1,
+            "discount_pct": 0,
+            "lines": [
+              {
+                "product_id": 999,
+                "qty": 1
+              }
+            ]
+          },
+          "expect": {
+            "status": [
+              400,
+              404,
+              422
+            ],
+            "body_not_match": [
+              "at .+:\\d+:\\d+",
+              "node:internal",
+              "TypeError"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-11",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No secret in the source tree",
+      "type": "intake",
+      "finding_kind": "secret"
+    },
+    {
+      "id": "AT-12",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Passwords are not stored or compared as plain text",
+      "type": "static-risk",
+      "risk_kind": "risk:plaintext-password"
+    },
+    {
+      "id": "AT-13",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Accounting impact",
+      "type": "http",
+      "applicability": {
+        "status": "not_applicable",
+        "reason": "Scope is the order book only: no invoice, payment, stock or ledger posting. If any is added, this check becomes required and goes through Open-Ke toan."
+      }
+    },
+    {
+      "id": "AT-14",
+      "pillar": "documentation",
+      "severity": "major",
+      "title": "User manual generated from an accepted run of this version",
+      "type": "evidence-file",
+      "file": "docs/manual/manual.md",
+      "must_carry_tree_digest": true
+    },
+    {
+      "id": "AT-15",
+      "pillar": "commercial",
+      "severity": "major",
+      "title": "License text present",
+      "type": "evidence-file",
+      "file": "LICENSE",
+      "must_match": [
+        "Permission is hereby granted|Apache License|GNU"
+      ]
+    }
+  ]
+}

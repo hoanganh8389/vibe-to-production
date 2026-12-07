@@ -1,0 +1,269 @@
+{
+  "schema": "vtp_gate_report@0",
+  "gate": "nodegoat (external, http, sandbox)",
+  "profile": "public training app from OWASP (Apache-2.0) at c5cb68a, run in Docker from sandbox.compose.yml on 127.0.0.1:4410 only. The gate does not start it.",
+  "run": {
+    "at": "2026-12-07T14:21:49.852Z",
+    "where": "LOCAL",
+    "node": "v24.15.0",
+    "platform": "win32 10.0.26300",
+    "base_url": "http://127.0.0.1:4410",
+    "allow_run": true,
+    "order": "declared",
+    "reset": "docker exec vtp-nodegoat-web-1 node artifacts/db-reset.js"
+  },
+  "source": {
+    "root": "NodeGoat",
+    "tracked": true,
+    "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+    "dirty": true,
+    "tree_digest": "9574c375740cd753b3dcb899b7c69218a2660067d65be505d0180eaa7232279a"
+  },
+  "verdict": "FAIL",
+  "by_pillar": {
+    "business": "FAIL",
+    "technical": "FAIL"
+  },
+  "count": {
+    "PASS": 2,
+    "FAIL": 7,
+    "BLOCKED": 0,
+    "NOT_APPLICABLE": 0,
+    "UNKNOWN": 0
+  },
+  "results": [
+    {
+      "id": "EXT-NG-H0",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "Control: the administrator can open the benefits page (proves sign-in and the page work, so a failure below is not a broken setup)",
+      "traces": [],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "admin",
+          "request": "GET /benefits",
+          "status": 200,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "EXT-NG-H1",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "A7: a non-administrator cannot change another employee's benefit start date",
+      "traces": [
+        "A7 Fix: app/routes/index.js isAdmin middleware"
+      ],
+      "required": true,
+      "status": "FAIL",
+      "detail": "step 1 (/benefits): status 200, expected 302; header location = null, expected /^/login$/",
+      "trail": [
+        {
+          "step": 1,
+          "as": "user1",
+          "request": "POST /benefits",
+          "status": 200,
+          "problems": [
+            "status 200, expected 302",
+            "header location = null, expected /^/login$/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EXT-NG-H2",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "A10: the learning link does not redirect to an address taken from the query string",
+      "traces": [
+        "A10: app/routes/index.js /learn"
+      ],
+      "required": true,
+      "status": "FAIL",
+      "detail": "step 1 (/learn?url=https://vtp-probe.invalid/): header location = \"https://vtp-probe.invalid/\" matches forbidden /vtp-probe\\.invalid/",
+      "trail": [
+        {
+          "step": 1,
+          "as": "user1",
+          "request": "GET /learn?url=https://vtp-probe.invalid/",
+          "status": 302,
+          "problems": [
+            "header location = \"https://vtp-probe.invalid/\" matches forbidden /vtp-probe\\.invalid/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EXT-NG-H3",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A memo is shown escaped, not as markup (not where OWASP places A3: memos go through marked with sanitize on; kept as a control that the probe is detected when escaped)",
+      "traces": [
+        "server.js marked.setOptions sanitize: true"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "user1",
+          "request": "POST /memos",
+          "status": 200,
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "user1",
+          "request": "GET /memos",
+          "status": 200,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "EXT-NG-H4",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A3: a last name saved on the profile is shown escaped inside its form field",
+      "traces": [
+        "A3 tutorial: stored XSS on the profile form, profile.js and profile.html"
+      ],
+      "required": true,
+      "status": "FAIL",
+      "detail": "step 2 (/profile): body matches forbidden pattern /<i id=\"vtp-probe4\">/",
+      "trail": [
+        {
+          "step": 1,
+          "as": "user1",
+          "request": "POST /profile",
+          "status": 200,
+          "note": "keeps the first name John: H5 reads it",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "user1",
+          "request": "GET /profile",
+          "status": 200,
+          "problems": [
+            "body matches forbidden pattern /<i id=\"vtp-probe4\">/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EXT-NG-H5",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "A4: a user sees only their own allocations, whatever id is in the URL",
+      "traces": [
+        "A4 Fix: app/routes/allocations.js userId from req.session"
+      ],
+      "required": true,
+      "status": "FAIL",
+      "detail": "step 2 (user1 asks for user2 (Will)): body matches forbidden pattern /Asset Allocations for Will/",
+      "trail": [
+        {
+          "step": 1,
+          "as": "user1",
+          "request": "GET /allocations/2",
+          "status": 200,
+          "note": "control: user1 (John) sees their own allocations",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "user1",
+          "request": "GET /allocations/3",
+          "status": 200,
+          "note": "user1 asks for user2 (Will)",
+          "problems": [
+            "body matches forbidden pattern /Asset Allocations for Will/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EXT-NG-H6",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A1 NoSQL injection: the threshold filter cannot widen the query to other users",
+      "traces": [
+        "A1 Fix: app/data/allocations-dao.js parseInt threshold, 0..99"
+      ],
+      "required": true,
+      "status": "FAIL",
+      "detail": "step 1 (own id, so A4 cannot explain a leak): body matches forbidden pattern /Asset Allocations for Will/; body matches forbidden pattern /Asset Allocations for Node Goat/",
+      "trail": [
+        {
+          "step": 1,
+          "as": "user1",
+          "request": "GET /allocations/2?threshold=1%27%3Breturn%201%20%3D%3D%20%271",
+          "status": 200,
+          "note": "own id, so A4 cannot explain a leak",
+          "problems": [
+            "body matches forbidden pattern /Asset Allocations for Will/",
+            "body matches forbidden pattern /Asset Allocations for Node Goat/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EXT-NG-H7",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A1 server-side JS injection: a contribution percentage is parsed as a number, not evaluated (probe: 1+1)",
+      "traces": [
+        "A1 Fix: app/routes/contributions.js parseInt"
+      ],
+      "required": true,
+      "status": "FAIL",
+      "detail": "step 2 (/contributions): body matches forbidden pattern /<td>2 %</td>/",
+      "trail": [
+        {
+          "step": 1,
+          "as": "user1",
+          "request": "POST /contributions",
+          "status": 200,
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "user1",
+          "request": "GET /contributions",
+          "status": 200,
+          "problems": [
+            "body matches forbidden pattern /<td>2 %</td>/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EXT-NG-H8",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "A8: a state-changing form post without a CSRF token is refused",
+      "traces": [
+        "A8 Fix: server.js csurf, _csrf hidden field in the forms"
+      ],
+      "required": true,
+      "status": "FAIL",
+      "detail": "step 1 (/profile): status 200, expected 403",
+      "trail": [
+        {
+          "step": 1,
+          "as": "user1",
+          "request": "POST /profile",
+          "status": 200,
+          "problems": [
+            "status 200, expected 403"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "vtp_gate_report@0",
+  "gate": "nodegoat (external, static only)",
+  "profile": "public training app from OWASP (Apache-2.0), cloned read-only at c5cb68a into ../vtp-ref/external/NodeGoat next to this repository; its code is never run here",
+  "run": {
+    "at": "2026-12-07T13:25:34.501Z",
+    "where": "LOCAL",
+    "node": "v24.15.0",
+    "platform": "win32 10.0.26300",
+    "base_url": null,
+    "allow_run": false
+  },
+  "source": {
+    "root": "NodeGoat",
+    "tracked": true,
+    "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+    "dirty": true,
+    "tree_digest": "9574c375740cd753b3dcb899b7c69218a2660067d65be505d0180eaa7232279a"
+  },
+  "verdict": "FAIL",
+  "by_pillar": {
+    "business": "BLOCKED",
+    "technical": "FAIL",
+    "documentation": "PASS",
+    "commercial": "PASS"
+  },
+  "count": {
+    "PASS": 3,
+    "FAIL": 2,
+    "BLOCKED": 0,
+    "NOT_APPLICABLE": 0,
+    "UNKNOWN": 1
+  },
+  "results": [
+    {
+      "id": "EXT-NG-01",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No secret or private key committed in the source tree",
+      "traces": [],
+      "required": true,
+      "status": "FAIL",
+      "detail": "6 secret finding(s): app/views/tutorial/a1.html:220, artifacts/cert/server.key:1, config/env/all.js:8, config/env/development.js:6, config/env/test.js:6, test/security/profile-test.js:37"
+    },
+    {
+      "id": "EXT-NG-02",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "Every state-changing route shows an authorization check (heuristic: a role or admin guard visible in the route block)",
+      "traces": [],
+      "required": true,
+      "status": "FAIL",
+      "detail": "static signal risk:no-role-check at app/routes/index.js:48, app/routes/index.js:52, app/routes/index.js:56, app/routes/index.js:67"
+    },
+    {
+      "id": "EXT-NG-03",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No SQL built by concatenation (does not cover NoSQL $where; see the external results page)",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "EXT-NG-04",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Only an administrator may change an employee's benefit start date",
+      "traces": [],
+      "required": true,
+      "status": "UNKNOWN",
+      "detail": "expected result has no approver: an expectation copied from the implementation proves nothing"
+    },
+    {
+      "id": "EXT-NG-05",
+      "pillar": "commercial",
+      "severity": "major",
+      "title": "A license file names the license",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "EXT-NG-06",
+      "pillar": "documentation",
+      "severity": "minor",
+      "title": "The README tells a newcomer how to install and start the app",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    }
+  ]
+}

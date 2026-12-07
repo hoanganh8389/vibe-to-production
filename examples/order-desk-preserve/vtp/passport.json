@@ -1,0 +1,12 @@
+{
+  "target": "..", "gates": "gates.json", "gate_report": "../.vtp/gates.report.json",
+  "product": { "name": "Order Desk", "version": "0.4.0", "author": "fixture author (synthetic)", "license": "MIT" },
+  "scope": ["Order book for one shop: create, confirm, cancel, daily revenue", "Two roles: staff, manager"],
+  "limits": ["Synthetic fixture: no real user has accepted it", "No invoices, payments, stock or accounting", "Gates ran LOCAL on one machine"],
+  "claims": [
+    { "text": "Order totals follow the discount rule", "checks": ["AT-01", "AT-06"] },
+    { "text": "Only a manager can cancel a confirmed order, enforced by the server", "checks": ["AT-07"] },
+    { "text": "The user manual was generated from this version", "checks": ["AT-14"] }
+  ],
+  "artifacts": ["docs/manual/manual.md", "LICENSE"]
+}

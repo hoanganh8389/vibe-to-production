@@ -1,0 +1,9 @@
+{
+  "name": "legacy-order-desk",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Synthetic fixture: a small order book written without hardening. Used by vibe-to-production tests.",
+  "license": "MIT",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" }
+}

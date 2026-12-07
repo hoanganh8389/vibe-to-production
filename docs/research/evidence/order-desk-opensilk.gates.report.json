@@ -1,0 +1,388 @@
+{
+  "schema": "vtp_gate_report@0",
+  "gate": "order-desk (recompose on OpenSilk v0.8.0-beta.10)",
+  "profile": "internal-tool: single tenant, signed-in staff, no payment, no personal data beyond customer name and phone",
+  "run": {
+    "at": "2026-12-07T12:12:17.808Z",
+    "where": "LOCAL",
+    "node": "v24.15.0",
+    "platform": "win32 10.0.26300",
+    "base_url": "http://127.0.0.1:4321",
+    "allow_run": true
+  },
+  "source": {
+    "root": "order-desk-opensilk",
+    "tracked": true,
+    "commit": null,
+    "dirty": true,
+    "tree_digest": "8fc348a4df75e798699befd1f1712f06986d68045d6c08b77d25acfb48c311f9"
+  },
+  "verdict": "PASS",
+  "by_pillar": {
+    "business": "PASS",
+    "technical": "PASS",
+    "documentation": "PASS",
+    "commercial": "PASS"
+  },
+  "count": {
+    "PASS": 16,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_APPLICABLE": 1,
+    "UNKNOWN": 0
+  },
+  "results": [
+    {
+      "id": "AT-01",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Order total follows BR-1",
+      "traces": [
+        "BR-1"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "manager",
+          "request": "POST /api/orders",
+          "status": 201,
+          "note": "2 cakes + 3 breads, 10% off",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-02",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Discount above 10% needs a manager (BR-2)",
+      "traces": [
+        "BR-2"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "staff",
+          "request": "POST /api/orders",
+          "status": 403,
+          "note": "staff, 15% off",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "manager",
+          "request": "POST /api/orders",
+          "status": 201,
+          "note": "manager, 15% off",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-03",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Only a draft can be confirmed (BR-3)",
+      "traces": [
+        "BR-3"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "staff",
+          "request": "POST /api/orders/3/confirm",
+          "status": 200,
+          "note": "confirm seeded draft DH-0003",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "staff",
+          "request": "POST /api/orders/3/confirm",
+          "status": 409,
+          "note": "confirm it again",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-03B",
+      "pillar": "business",
+      "severity": "major",
+      "title": "The existing screen's request shape still works (JSON content type, empty body)",
+      "traces": [
+        "BR-3"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "staff",
+          "request": "POST /api/orders",
+          "status": 201,
+          "note": "create a draft",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "staff",
+          "request": "POST /api/orders/{{id}}/confirm",
+          "status": 200,
+          "note": "confirm exactly as public/app.js does",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-04",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Revenue counts confirmed orders only (BR-4)",
+      "traces": [
+        "BR-4"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "manager",
+          "request": "GET /api/report/daily",
+          "status": 200,
+          "note": "seeded day 2026-11-01: DH-0001 + DH-0002",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-05",
+      "pillar": "business",
+      "severity": "major",
+      "title": "Staff may cancel a draft (BR-5, allowed half)",
+      "traces": [
+        "BR-5"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "staff",
+          "request": "POST /api/orders",
+          "status": 201,
+          "note": "create a draft",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "staff",
+          "request": "POST /api/orders/{{id}}/cancel",
+          "status": 200,
+          "note": "cancel it",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-06",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Quantity and discount are validated",
+      "traces": [
+        "BR-1"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "manager",
+          "request": "POST /api/orders",
+          "status": 400,
+          "note": "negative quantity",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "manager",
+          "request": "POST /api/orders",
+          "status": 400,
+          "note": "discount of 150%",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-07",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Server refuses staff cancelling a confirmed order (BR-5, denied half)",
+      "traces": [
+        "BR-5"
+      ],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "staff",
+          "request": "POST /api/orders/1/cancel",
+          "status": 403,
+          "note": "direct request, no button involved",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "manager",
+          "request": "GET /api/report/daily",
+          "status": 200,
+          "note": "order is still confirmed",
+          "problems": []
+        },
+        {
+          "step": 3,
+          "as": "manager",
+          "request": "POST /api/orders/1/cancel",
+          "status": 200,
+          "note": "manager may cancel it",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-08",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Requests without a session are refused",
+      "traces": [],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "anonymous",
+          "request": "GET /api/orders",
+          "status": 401,
+          "note": "list orders, not signed in",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "anonymous",
+          "request": "POST /api/orders/2/cancel",
+          "status": 401,
+          "note": "cancel, not signed in",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-09",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Search text is data, not SQL",
+      "traces": [],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "staff",
+          "request": "GET /api/orders?q=zzz%25%27%20OR%201%3D1%20--",
+          "status": 200,
+          "note": "always-true injection that comments out the rest must match nothing",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "staff",
+          "request": "GET /api/orders?q=%27",
+          "status": 200,
+          "note": "a quote in the search is harmless",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-09S",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No query built by string concatenation (static)",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "AT-10",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "Errors do not leak internals",
+      "traces": [],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "staff",
+          "request": "POST /api/orders",
+          "status": 400,
+          "note": "unknown product",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-11",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No secret in the source tree",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "AT-12",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Passwords are not stored or compared as plain text",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "AT-13",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Accounting impact",
+      "traces": [],
+      "required": false,
+      "status": "NOT_APPLICABLE",
+      "detail": "Scope is the order book only: no invoice, payment, stock or ledger posting. If any is added, this check becomes required and goes through Open-Ke toan."
+    },
+    {
+      "id": "AT-14",
+      "pillar": "documentation",
+      "severity": "major",
+      "title": "User manual generated from an accepted run of this version",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "AT-15",
+      "pillar": "commercial",
+      "severity": "major",
+      "title": "License text present",
+      "traces": [],
+      "required": true,
+      "status": "PASS"
+    }
+  ]
+}

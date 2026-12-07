@@ -1,0 +1,38 @@
+# Runs the RealWorld Express API from the read-only clone, with its own throwaway PostgreSQL.
+# The app's Dockerfile expects a build made on the host, so this file builds inside the image instead.
+# JWT_SECRET is left unset on purpose: the README lists only DATABASE_URL and NODE_ENV, and the gate checks what that does.
+#   docker compose -p vtp-realworld -f docs/research/external/realworld/sandbox.compose.yml up -d --build
+#   docker compose -p vtp-realworld -f docs/research/external/realworld/sandbox.compose.yml down -v
+name: vtp-realworld
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: rw
+      POSTGRES_PASSWORD: rw-sandbox-only
+      POSTGRES_DB: realworld
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rw -d realworld"]
+      interval: 2s
+      retries: 30
+  api:
+    build:
+      context: ../../../../../vtp-ref/external/node-express-realworld-example-app
+      dockerfile_inline: |
+        FROM node:20-alpine
+        RUN apk add --no-cache openssl
+        WORKDIR /app
+        COPY package.json package-lock.json ./
+        RUN npm ci --no-audit --no-fund
+        COPY . .
+        RUN npx prisma generate && npx nx build api --skip-nx-cache
+        CMD ["sh", "-c", "npx prisma migrate deploy && node dist/api/main.js"]
+    environment:
+      DATABASE_URL: postgresql://rw:rw-sandbox-only@db:5432/realworld
+      NODE_ENV: production
+      PORT: "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4420:3000"

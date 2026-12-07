@@ -1,0 +1,9 @@
+# Overrides NodeGoat's own docker-compose.yml so that the intentionally vulnerable app
+# listens on loopback only. Use with the clone's file, never alone:
+#   docker compose -p vtp-nodegoat -f <clone>/docker-compose.yml -f docs/research/external/nodegoat/sandbox.compose.yml up -d --build
+# Tear down (removes its containers and volumes, nothing else):
+#   docker compose -p vtp-nodegoat -f <clone>/docker-compose.yml -f docs/research/external/nodegoat/sandbox.compose.yml down -v
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:4410:4000"

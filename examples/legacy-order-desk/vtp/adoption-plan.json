@@ -1,0 +1,83 @@
+{
+  "schema": "vtp_adoption_plan@0",
+  "source": {
+    "target": "..",
+    "tree_digest": "b5e2985524e50f9dada6ff7335756aaca2b813156f6e51b8a3ed77e345d260b2"
+  },
+  "gates": "gates.json",
+  "route": "preserve",
+  "route_reason": "Single shop, one database, two roles, no accounting, no second tenant. Hardening in place fixes every failed gate with one changed file and no new runtime, database server or dependency. The recompose route was built and measured too (docs/research/POC-RESULTS.md): it passes the same gates, but it adds PostgreSQL, 98 packages and a GPL-2.0-or-later obligation for a scope that does not use what they provide.",
+  "alternatives": [
+    {
+      "route": "recompose",
+      "verdict": "viable, not chosen for this scope",
+      "when_it_wins": "A second shop (tenant isolation), an audit trail the owner must show to someone, API keys for another system, or accounting entries. Each of these is already in the core and would otherwise be written by hand."
+    },
+    {
+      "route": "connect",
+      "verdict": "not applicable",
+      "why": "There is no second system to connect to."
+    }
+  ],
+  "assets": [
+    {
+      "id": "A-ui",
+      "paths": [
+        "public/index.html",
+        "public/app.js",
+        "public/style.css"
+      ],
+      "decision": "KEEP",
+      "reason": "The screen is the part the owner likes and the staff know. No risk signal in these files. Kept byte for byte in both measured routes.",
+      "tests": [
+        "AT-03B"
+      ]
+    },
+    {
+      "id": "A-rules",
+      "paths": [
+        "server.js"
+      ],
+      "decision": "ADAPT",
+      "reason": "The five business rules and the total formula are correct and stay. The file is adapted in place: validation, server-side role check on cancel, bound query parameters, hashed passwords, key from the environment, no stack traces to clients.",
+      "tests": [
+        "AT-01",
+        "AT-02",
+        "AT-03",
+        "AT-04",
+        "AT-05",
+        "AT-06",
+        "AT-07",
+        "AT-09",
+        "AT-10",
+        "AT-11",
+        "AT-12"
+      ]
+    },
+    {
+      "id": "A-schema",
+      "paths": [
+        "db/schema.sql"
+      ],
+      "decision": "ADAPT",
+      "reason": "Tables, ids and order codes stay. The password column changes meaning (hash instead of plain text); existing rows are converted in place at start.",
+      "tests": [
+        "AT-04",
+        "AT-12"
+      ]
+    },
+    {
+      "id": "A-seed",
+      "paths": [
+        "db/seed.sql"
+      ],
+      "decision": "KEEP",
+      "reason": "Development seed data. Not shipped to a real shop.",
+      "accepted_risk": {
+        "what": "contains demo passwords in plain text",
+        "owner": "fixture author (synthetic)"
+      }
+    }
+  ],
+  "approved_by": "fixture author (synthetic)"
+}

@@ -1,0 +1,472 @@
+{
+  "schema": "clone_everything_spec@2",
+  "app": "Order Desk",
+  "purpose": "A small shop takes 10 to 40 customer orders a day by phone and chat. Staff need one book to write an order, confirm it, cancel it when the customer changes their mind, and see the revenue of each day. This document describes what the existing Order Desk app does today (AS-IS), read from its source, plus the one rule its owner intends but the server does not enforce.",
+  "reports": [
+    "Daily revenue: number of confirmed orders and their total per day"
+  ],
+  "outOfScope": [
+    "Invoices, payments, stock and accounting entries",
+    "More than one shop or branch",
+    "Customer and product maintenance screens (data is seeded)"
+  ],
+  "contracts": {
+    "entity": {
+      "opensilk": "module",
+      "items": [
+        {
+          "name": "Order",
+          "fields": [
+            {
+              "name": "code"
+            },
+            {
+              "name": "customer",
+              "ref": "partner"
+            },
+            {
+              "name": "status"
+            },
+            {
+              "name": "discount percent"
+            },
+            {
+              "name": "total"
+            },
+            {
+              "name": "created by",
+              "ref": "employee"
+            },
+            {
+              "name": "created at"
+            },
+            {
+              "name": "cancel reason"
+            }
+          ],
+          "relations": [],
+          "source": {
+            "section": "Records",
+            "line": 20
+          }
+        },
+        {
+          "name": "Order line",
+          "fields": [
+            {
+              "name": "order"
+            },
+            {
+              "name": "product",
+              "ref": "item"
+            },
+            {
+              "name": "quantity"
+            },
+            {
+              "name": "unit price"
+            }
+          ],
+          "relations": [
+            "order"
+          ],
+          "source": {
+            "section": "Records",
+            "line": 21
+          }
+        }
+      ]
+    },
+    "masterData": {
+      "opensilk": "master-data",
+      "items": [
+        {
+          "name": "partner",
+          "authority": "opensilk-core",
+          "usedBy": [
+            "Order.customer"
+          ],
+          "source": {
+            "section": "Master data",
+            "line": 14
+          }
+        },
+        {
+          "name": "item",
+          "authority": "opensilk-core",
+          "usedBy": [
+            "Order line.product"
+          ],
+          "source": {
+            "section": "Master data",
+            "line": 15
+          }
+        },
+        {
+          "name": "employee",
+          "authority": "opensilk-core",
+          "usedBy": [
+            "Order.created by"
+          ],
+          "source": {
+            "section": "Master data",
+            "line": 16
+          }
+        }
+      ]
+    },
+    "document": {
+      "opensilk": "documents",
+      "items": [
+        {
+          "entity": "Order",
+          "states": [
+            "draft",
+            "confirmed",
+            "cancelled"
+          ],
+          "initial": "draft",
+          "final": [
+            "cancelled"
+          ]
+        }
+      ]
+    },
+    "workflow": {
+      "opensilk": "documents",
+      "items": [
+        {
+          "entity": "Order",
+          "from": "draft",
+          "to": "confirmed",
+          "guard": "BR-3",
+          "source": {
+            "section": "Workflow",
+            "line": 25
+          }
+        },
+        {
+          "entity": "Order",
+          "from": "draft",
+          "to": "cancelled",
+          "source": {
+            "section": "Workflow",
+            "line": 26
+          }
+        },
+        {
+          "entity": "Order",
+          "from": "confirmed",
+          "to": "cancelled",
+          "guard": "BR-5",
+          "source": {
+            "section": "Workflow",
+            "line": 27
+          }
+        }
+      ]
+    },
+    "permission": {
+      "opensilk": "authz",
+      "items": [
+        {
+          "name": "Staff",
+          "can": "creates orders, confirms a draft, cancels a draft",
+          "scope": "all",
+          "source": {
+            "section": "Users and roles",
+            "line": 9
+          }
+        },
+        {
+          "name": "Manager",
+          "can": "does everything Staff does, creates orders with a discount above 10%, cancels a confirmed order",
+          "scope": "all",
+          "source": {
+            "section": "Users and roles",
+            "line": 10
+          }
+        }
+      ]
+    },
+    "rule": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "BR-1",
+          "text": "Order total is the sum of quantity times unit price, reduced by the discount percent, rounded to whole dong; quantity is a positive whole number and discount is between 0 and 100.",
+          "source": {
+            "section": "Business rules",
+            "line": 31
+          }
+        },
+        {
+          "id": "BR-2",
+          "text": "A discount above 10% needs a Manager to create the order.",
+          "source": {
+            "section": "Business rules",
+            "line": 32
+          }
+        },
+        {
+          "id": "BR-3",
+          "text": "Only a draft order can be confirmed.",
+          "source": {
+            "section": "Business rules",
+            "line": 33
+          }
+        },
+        {
+          "id": "BR-4",
+          "text": "Daily revenue counts confirmed orders only.",
+          "source": {
+            "section": "Business rules",
+            "line": 34
+          }
+        },
+        {
+          "id": "BR-5",
+          "text": "Only a Manager can cancel a confirmed order; Staff can cancel a draft.",
+          "source": {
+            "section": "Business rules",
+            "line": 35
+          }
+        }
+      ]
+    },
+    "integration": {
+      "opensilk": "sync",
+      "items": [
+        {
+          "kind": "other",
+          "name": "None",
+          "text": "",
+          "delivery": "connector",
+          "source": {
+            "section": "Integrations",
+            "line": 43
+          }
+        }
+      ]
+    },
+    "acceptance": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "AT-1",
+          "given": "2 items at 350,000 and 3 items at 25,000 with a 10% discount",
+          "when": "a Manager saves the order",
+          "then": "the total is 697,500 and the status is draft",
+          "raw": "Given 2 items at 350,000 and 3 items at 25,000 with a 10% discount, when a Manager saves the order, then the total is 697,500 and the status is draft (BR-1).",
+          "rules": [
+            "BR-1"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 47
+          }
+        },
+        {
+          "id": "AT-2",
+          "given": "a discount of 15%",
+          "when": "Staff saves the order",
+          "then": "the app refuses; when a Manager saves it, then it is accepted",
+          "raw": "Given a discount of 15%, when Staff saves the order, then the app refuses; when a Manager saves it, then it is accepted (BR-2).",
+          "rules": [
+            "BR-2"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 48
+          }
+        },
+        {
+          "id": "AT-3",
+          "given": "a draft order",
+          "when": "Staff confirms it twice",
+          "then": "the first succeeds and the second is refused",
+          "raw": "Given a draft order, when Staff confirms it twice, then the first succeeds and the second is refused (BR-3).",
+          "rules": [
+            "BR-3"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 49
+          }
+        },
+        {
+          "id": "AT-4",
+          "given": "two confirmed orders of 400,000 and 499,500 on 2026-11-01 and one cancelled order",
+          "when": "the daily revenue is read",
+          "then": "that day shows 2 orders and 899,500",
+          "raw": "Given two confirmed orders of 400,000 and 499,500 on 2026-11-01 and one cancelled order, when the daily revenue is read, then that day shows 2 orders and 899,500 (BR-4).",
+          "rules": [
+            "BR-4"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 50
+          }
+        },
+        {
+          "id": "AT-5",
+          "given": "a draft order",
+          "when": "Staff cancels it",
+          "then": "its status is cancelled",
+          "raw": "Given a draft order, when Staff cancels it, then its status is cancelled (BR-5).",
+          "rules": [
+            "BR-5"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 51
+          }
+        },
+        {
+          "id": "AT-6",
+          "given": "a negative quantity or a discount of 150%",
+          "when": "a Manager saves the order",
+          "then": "the app refuses",
+          "raw": "Given a negative quantity or a discount of 150%, when a Manager saves the order, then the app refuses (BR-1).",
+          "rules": [
+            "BR-1"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 52
+          }
+        },
+        {
+          "id": "AT-7",
+          "given": "a confirmed order",
+          "when": "Staff sends the cancel request directly",
+          "then": "the app refuses and the order stays confirmed; when a Manager cancels it, then it is cancelled",
+          "raw": "Given a confirmed order, when Staff sends the cancel request directly, then the app refuses and the order stays confirmed; when a Manager cancels it, then it is cancelled (BR-5).",
+          "rules": [
+            "BR-5"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 53
+          }
+        }
+      ]
+    },
+    "traceability": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "entity:Order",
+          "section": "Records",
+          "line": 20
+        },
+        {
+          "id": "entity:Order line",
+          "section": "Records",
+          "line": 21
+        },
+        {
+          "id": "transition:Order:draft->confirmed",
+          "section": "Workflow",
+          "line": 25
+        },
+        {
+          "id": "transition:Order:draft->cancelled",
+          "section": "Workflow",
+          "line": 26
+        },
+        {
+          "id": "transition:Order:confirmed->cancelled",
+          "section": "Workflow",
+          "line": 27
+        },
+        {
+          "id": "role:Staff",
+          "section": "Users and roles",
+          "line": 9
+        },
+        {
+          "id": "role:Manager",
+          "section": "Users and roles",
+          "line": 10
+        },
+        {
+          "id": "BR-1",
+          "section": "Business rules",
+          "line": 31
+        },
+        {
+          "id": "BR-2",
+          "section": "Business rules",
+          "line": 32
+        },
+        {
+          "id": "BR-3",
+          "section": "Business rules",
+          "line": 33
+        },
+        {
+          "id": "BR-4",
+          "section": "Business rules",
+          "line": 34
+        },
+        {
+          "id": "BR-5",
+          "section": "Business rules",
+          "line": 35
+        },
+        {
+          "id": "other:None",
+          "section": "Integrations",
+          "line": 43
+        },
+        {
+          "id": "AT-1",
+          "section": "Acceptance tests",
+          "line": 47
+        },
+        {
+          "id": "AT-2",
+          "section": "Acceptance tests",
+          "line": 48
+        },
+        {
+          "id": "AT-3",
+          "section": "Acceptance tests",
+          "line": 49
+        },
+        {
+          "id": "AT-4",
+          "section": "Acceptance tests",
+          "line": 50
+        },
+        {
+          "id": "AT-5",
+          "section": "Acceptance tests",
+          "line": 51
+        },
+        {
+          "id": "AT-6",
+          "section": "Acceptance tests",
+          "line": 52
+        },
+        {
+          "id": "AT-7",
+          "section": "Acceptance tests",
+          "line": 53
+        }
+      ]
+    }
+  },
+  "route": {
+    "kit": "opensilk-agent-kit",
+    "repo": "https://github.com/hoanganh8389/opensilk-agent-kit",
+    "reason": "general business app on the OpenSilk core"
+  },
+  "fit": {
+    "level": "high",
+    "reasons": [
+      "records, workflow and rules fit the shared foundation"
+    ]
+  }
+}

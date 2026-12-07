@@ -1,0 +1,13 @@
+{
+  "name": "order-desk-preserve",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Order Desk hardened in place (route: preserve). Same stack, same UI, same data.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

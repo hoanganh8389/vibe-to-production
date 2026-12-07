@@ -1,0 +1,60 @@
+{
+  "name": "realworld express (external, static only)",
+  "profile": "public example API (package.json says MIT), cloned read-only at 30b68e1 into ../vtp-ref/external/node-express-realworld-example-app next to this repository; its code is never run here",
+  "target": "../../../../../vtp-ref/external/node-express-realworld-example-app",
+  "outputs": [".vtp"],
+  "checks": [
+    {
+      "id": "EXT-RW-01",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No secret or private key committed in the source tree",
+      "type": "intake",
+      "finding_kind": "secret"
+    },
+    {
+      "id": "EXT-RW-02",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "Every state-changing route shows an authorization check (heuristic: a role or admin guard visible in the route block)",
+      "type": "static-risk",
+      "risk_kind": "risk:no-role-check"
+    },
+    {
+      "id": "EXT-RW-03",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "No SQL built by concatenation",
+      "type": "static-risk",
+      "risk_kind": "risk:sql-concat"
+    },
+    {
+      "id": "EXT-RW-04",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Only the author may update an article",
+      "type": "http",
+      "steps": [
+        { "as": "other", "method": "PUT", "path": "/api/articles/some-slug", "body": { "article": { "title": "x" } }, "expect": { "status": 403 } }
+      ]
+    },
+    {
+      "id": "EXT-RW-05",
+      "pillar": "commercial",
+      "severity": "major",
+      "title": "A license file names the license (package.json alone does not grant terms to a reader of the source)",
+      "type": "evidence-file",
+      "file": "LICENSE",
+      "must_match": ["MIT"]
+    },
+    {
+      "id": "EXT-RW-06",
+      "pillar": "documentation",
+      "severity": "minor",
+      "title": "The README tells a newcomer how to install and start the app",
+      "type": "evidence-file",
+      "file": "README.md",
+      "must_match": ["npm (install|i)\\b", "npm (run )?start|nx serve|npx nx"]
+    }
+  ]
+}

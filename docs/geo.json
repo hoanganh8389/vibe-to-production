@@ -1,0 +1,33 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "vibe-to-production",
+  "derived_from": null,
+  "kind": "tool",
+  "name": "Vibe to Production",
+  "summary": {
+    "en": "Vibe to Production takes an app you already built with AI and shows, with checks that run, whether it is ready for production: read-only audit, acceptance gates, a manual from real runs and a release passport.",
+    "vi": "Vibe to Production nhận ứng dụng bạn đã làm cùng AI và cho thấy, bằng các ca kiểm chạy thật, ứng dụng đã sẵn sàng đưa vào sử dụng chưa: audit chỉ đọc, cổng nghiệm thu, hướng dẫn từ lượt chạy thật và hộ chiếu phát hành."
+  },
+  "domain": "business-software",
+  "intents": [
+    "production-readiness-for-ai-built-apps",
+    "acceptance-testing-of-existing-apps",
+    "vibe-coding-to-production"
+  ],
+  "foundations": [
+    { "entity_id": "opensilk", "version": null }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "Vibe coding business applications",
+    "AI-built business applications"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh"
+}

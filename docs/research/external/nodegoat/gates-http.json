@@ -1,0 +1,111 @@
+{
+  "name": "nodegoat (external, http, sandbox)",
+  "profile": "public training app from OWASP (Apache-2.0) at c5cb68a, run in Docker from sandbox.compose.yml on 127.0.0.1:4410 only. The gate does not start it.",
+  "target": "../../../../../vtp-ref/external/NodeGoat",
+  "outputs": [".vtp"],
+  "base_url": "http://127.0.0.1:4410",
+  "reset": { "command": "docker exec vtp-nodegoat-web-1 node artifacts/db-reset.js", "timeout_s": 60 },
+  "expected_approved_by": "OWASP NodeGoat answer key: the secure behaviour is the app's own commented 'Fix for A<n>' code and its tutorial pages (app/views/tutorial). Not copied from the running implementation.",
+  "actors": {
+    "user1": { "login": { "method": "POST", "path": "/login", "form": { "userName": "user1", "password": "User1_123" }, "expect": { "status": 302, "headers": { "location": "^/dashboard$" } } } },
+    "admin": { "login": { "method": "POST", "path": "/login", "form": { "userName": "admin", "password": "Admin_123" }, "expect": { "status": 302, "headers": { "location": "^/benefits$" } } } }
+  },
+  "checks": [
+    {
+      "id": "EXT-NG-H0",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "Control: the administrator can open the benefits page (proves sign-in and the page work, so a failure below is not a broken setup)",
+      "type": "http",
+      "steps": [{ "as": "admin", "path": "/benefits", "expect": { "status": 200, "body_match": "benefitStartDate" } }]
+    },
+    {
+      "id": "EXT-NG-H1",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "A7: a non-administrator cannot change another employee's benefit start date",
+      "traces": ["A7 Fix: app/routes/index.js isAdmin middleware"],
+      "type": "http",
+      "steps": [{ "as": "user1", "method": "POST", "path": "/benefits", "form": { "userId": "3", "benefitStartDate": "2030-01-01" }, "expect": { "status": 302, "headers": { "location": "^/login$" } } }]
+    },
+    {
+      "id": "EXT-NG-H2",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "A10: the learning link does not redirect to an address taken from the query string",
+      "traces": ["A10: app/routes/index.js /learn"],
+      "type": "http",
+      "steps": [{ "as": "user1", "path": "/learn?url=https://vtp-probe.invalid/", "expect": { "headers": { "location": { "not_match": "vtp-probe\\.invalid" } } } }]
+    },
+    {
+      "id": "EXT-NG-H3",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A memo is shown escaped, not as markup (not where OWASP places A3: memos go through marked with sanitize on; kept as a control that the probe is detected when escaped)",
+      "traces": ["server.js marked.setOptions sanitize: true"],
+      "type": "http",
+      "steps": [
+        { "as": "user1", "method": "POST", "path": "/memos", "form": { "memo": "<i id=\"vtp-probe\">x</i>" } },
+        { "as": "user1", "path": "/memos", "expect": { "status": 200, "body_not_match": "<i id=\"vtp-probe\">" } }
+      ]
+    },
+    {
+      "id": "EXT-NG-H4",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A3: a last name saved on the profile is shown escaped inside its form field",
+      "traces": ["A3 tutorial: stored XSS on the profile form, profile.js and profile.html"],
+      "type": "http",
+      "steps": [
+        { "as": "user1", "method": "POST", "path": "/profile", "note": "keeps the first name John: H5 reads it", "form": { "firstName": "John", "lastName": "\"><i id=\"vtp-probe4\">x</i>", "ssn": "", "dob": "", "address": "", "bankAcc": "", "bankRouting": "123456#" }, "expect": { "status": 200 } },
+        { "as": "user1", "path": "/profile", "expect": { "status": 200, "body_not_match": "<i id=\"vtp-probe4\">" } }
+      ]
+    },
+    {
+      "id": "EXT-NG-H5",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "A4: a user sees only their own allocations, whatever id is in the URL",
+      "traces": ["A4 Fix: app/routes/allocations.js userId from req.session"],
+      "type": "http",
+      "steps": [
+        { "note": "control: user1 (John) sees their own allocations", "control": true, "as": "user1", "path": "/allocations/2", "expect": { "status": 200, "body_match": "Asset Allocations for John" } },
+        { "note": "user1 asks for user2 (Will)", "as": "user1", "path": "/allocations/3", "expect": { "body_not_match": "Asset Allocations for Will" } }
+      ]
+    },
+    {
+      "id": "EXT-NG-H6",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A1 NoSQL injection: the threshold filter cannot widen the query to other users",
+      "traces": ["A1 Fix: app/data/allocations-dao.js parseInt threshold, 0..99"],
+      "type": "http",
+      "steps": [
+        { "note": "own id, so A4 cannot explain a leak", "as": "user1", "path": "/allocations/2?threshold=1%27%3Breturn%201%20%3D%3D%20%271", "expect": { "body_not_match": ["Asset Allocations for Will", "Asset Allocations for Node Goat"] } }
+      ]
+    },
+    {
+      "id": "EXT-NG-H7",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A1 server-side JS injection: a contribution percentage is parsed as a number, not evaluated (probe: 1+1)",
+      "traces": ["A1 Fix: app/routes/contributions.js parseInt"],
+      "type": "http",
+      "steps": [
+        { "as": "user1", "method": "POST", "path": "/contributions", "form": { "preTax": "1+1", "afterTax": "1", "roth": "1" } },
+        { "as": "user1", "path": "/contributions", "expect": { "status": 200, "body_not_match": "<td>2 %</td>" } }
+      ]
+    },
+    {
+      "id": "EXT-NG-H8",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "A8: a state-changing form post without a CSRF token is refused",
+      "traces": ["A8 Fix: server.js csurf, _csrf hidden field in the forms"],
+      "type": "http",
+      "steps": [
+        { "as": "user1", "method": "POST", "path": "/profile", "form": { "firstName": "John", "lastName": "Doe", "ssn": "", "dob": "", "address": "", "bankAcc": "", "bankRouting": "123456#" }, "expect": { "status": 403 } }
+      ]
+    }
+  ]
+}
