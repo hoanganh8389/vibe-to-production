@@ -77,7 +77,7 @@ Chuyển stack chỉ là một trong bốn hướng và phải có lý do:
 | refactor | thay dần từng phần nền |
 | recompose | giữ giao diện và quy tắc, đặt lên nền dùng chung như [OpenSilk](https://github.com/hoanganh8389/open-silk) |
 
-Fixture đã đi hai hướng và được đo: [docs/research/POC-RESULTS.md](docs/research/POC-RESULTS.md). Cả hai đạt cùng 17 ca kiểm, giao diện không đổi một byte. Với phạm vi nhỏ đó, gia cố tại chỗ là đáp án đúng và rẻ hơn; trang kết quả nêu khi nào hướng kia thắng.
+Fixture đã đi hai hướng và được đo: [docs/research/POC-RESULTS.md](docs/research/POC-RESULTS.md). Cả hai đạt cùng 20 ca kiểm với cùng một giao diện. Giao diện gốc được giữ nguyên trong lúc so; ngày 2026-12-07 cả hai nhánh thêm màn đăng nhập, đăng xuất mặc định và ba ca kiểm cho nó. Với phạm vi nhỏ đó, gia cố tại chỗ là đáp án đúng và rẻ hơn; trang kết quả nêu khi nào hướng kia thắng.
 
 ## Tái sử dụng, không xây trùng
 

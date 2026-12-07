@@ -1,6 +1,6 @@
 # Order Desk - Hướng dẫn sử dụng
 
-> Generated from an accepted run. Version 0.4.0 (OpenSilk) - tree `8fc348a4df75e798` - gates PASS (LOCAL, 2026-12-07T12:05:25.889Z).
+> Generated from an accepted run. Version 0.4.0 (OpenSilk) - tree `69550af1beccec8f` - gates PASS (LOCAL, 2026-12-07T15:03:53.299Z).
 
 Order Desk là sổ đơn hàng cho cửa hàng nhỏ: tạo đơn, xác nhận, huỷ và xem doanh thu theo ngày.
 
@@ -13,7 +13,7 @@ Order Desk là sổ đơn hàng cho cửa hàng nhỏ: tạo đơn, xác nhận,
    ![Màn hình đăng nhập](img/tao-don-dang-nhap.png)
    *Màn hình đăng nhập*
 
-2. Bấm **Vào sổ**.
+2. Bấm **Đăng nhập**.
 3. Ở khung **Tạo đơn mới**, chọn khách hàng.
 4. Nhập số lượng cho từng mặt hàng. Ô **Tạm tính** cập nhật ngay.
 5. Nhập giảm giá nếu có. Giảm trên 10% cần quản lý tạo đơn.
@@ -41,6 +41,21 @@ Order Desk là sổ đơn hàng cho cửa hàng nhỏ: tạo đơn, xác nhận,
 
    ![Doanh thu ngày 2026-11-01 sau khi huỷ DH-0001](img/huy-don-da-huy.png)
    *Doanh thu ngày 2026-11-01 sau khi huỷ DH-0001*
+
+
+## Đăng xuất
+
+*Role: Mọi người dùng - verified by AT-16, AT-18*
+
+1. Đăng nhập như thường lệ.
+
+   ![Nút Đăng xuất ở góc trên bên phải](img/dang-xuat-nut-dang-xuat.png)
+   *Nút Đăng xuất ở góc trên bên phải*
+
+2. Bấm **Đăng xuất** ở góc trên bên phải. Phiên đăng nhập kết thúc trên máy chủ: dùng lại phiên cũ cũng bị từ chối.
+
+   ![Sau khi đăng xuất, màn hình quay về trang đăng nhập](img/dang-xuat-da-dang-xuat.png)
+   *Sau khi đăng xuất, màn hình quay về trang đăng nhập*
 
 
 ## Known limits

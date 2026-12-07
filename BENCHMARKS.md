@@ -25,7 +25,9 @@ Order Desk, a synthetic app with six planted defects. Details: [docs/research/PO
 | Branch | Gate | Notes |
 |---|---|---|
 | legacy | FAIL | fails exactly the planted-defect checks, plus missing manual and license |
-| preserve (hardened in place) | PASS | 16 PASS, 1 not applicable |
-| recompose on OpenSilk `v0.8.0-beta.10` | PASS | same 17 checks; UI byte-identical; legacy data reconciled 10/10 |
+| preserve (hardened in place) | PASS | 19 PASS, 1 not applicable |
+| recompose on OpenSilk `v0.8.0-beta.10` | PASS | same 20 checks; same screen as preserve; legacy data reconciled 10/10 |
 
-`vtp compare` between preserve and recompose: same on all 17 checks.
+`vtp compare` between preserve and recompose: same on all 20 checks.
+
+AT-16…18 (sign-out ends the session on the server, same refusal for a wrong password and an unknown user, sign-in form and sign-out button) were added on 2026-12-07. They were run on the preserve and recompose branches first without the change (AT-16 and AT-18 FAIL), then with it. The legacy branch was not rerun with them.

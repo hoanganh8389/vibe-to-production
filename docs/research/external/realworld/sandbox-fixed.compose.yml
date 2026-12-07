@@ -1,0 +1,46 @@
+# The same RealWorld API with fix-jwt-secret.patch applied at build time. The clone itself is never changed.
+# The fix: the signing key comes only from JWT_SECRET (32+ characters); without it the app refuses to start.
+# Pass the key from your shell, never from a file in the repository:
+#   RW_JWT_SECRET=$(openssl rand -hex 32) docker compose -p vtp-realworld-fixed -f docs/research/external/realworld/sandbox-fixed.compose.yml up -d --build
+#   docker compose -p vtp-realworld-fixed -f docs/research/external/realworld/sandbox-fixed.compose.yml down -v
+name: vtp-realworld-fixed
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: rw
+      POSTGRES_PASSWORD: rw-sandbox-only
+      POSTGRES_DB: realworld
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rw -d realworld"]
+      interval: 2s
+      retries: 30
+  api:
+    image: vtp-realworld-fixed-api
+    build:
+      context: ../../../../../vtp-ref/external/node-express-realworld-example-app
+      additional_contexts:
+        vtpfix: .
+      dockerfile_inline: |
+        FROM node:20-alpine
+        RUN apk add --no-cache openssl patch
+        WORKDIR /app
+        COPY package.json package-lock.json ./
+        RUN npm ci --no-audit --no-fund
+        COPY . .
+        COPY --from=vtpfix fix-jwt-secret.patch /tmp/fix-jwt-secret.patch
+        # A Windows checkout may have CRLF line ends; upstream git stores LF. Normalize both sides, then patch.
+        RUN sed -i 's/\r$//' /tmp/fix-jwt-secret.patch src/app/routes/auth/*.ts \
+         && patch -p1 < /tmp/fix-jwt-secret.patch && ! grep -rn "superSecret" src
+        RUN npx prisma generate && npx nx build api --skip-nx-cache
+        CMD ["sh", "-c", "npx prisma migrate deploy && node dist/api/main.js"]
+    environment:
+      DATABASE_URL: postgresql://rw:rw-sandbox-only@db:5432/realworld
+      NODE_ENV: production
+      PORT: "3000"
+      JWT_SECRET: ${RW_JWT_SECRET:?set RW_JWT_SECRET first, for example with openssl rand -hex 32}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4421:3000"

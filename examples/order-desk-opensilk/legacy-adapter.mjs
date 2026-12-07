@@ -38,7 +38,17 @@ export function mountLegacyUi(root_app, root) {
     reply.header('set-cookie', `sid=${body.data.accessToken}; Path=/; HttpOnly; SameSite=Lax`);
     return legacyUser(body.data.user);
   });
-  app.get('/api/me', (req, reply) => call(req, reply, 'GET', '/api/v1/auth/me', undefined, (d) => legacyUser(d.user ?? d)));
+  // Sign-out goes to the core's core.auth.logout, which revokes the session on the server; then the cookie is cleared.
+  app.post('/api/logout', async (req, reply) => {
+    const t = token(req);
+    if (!t) return reply.code(401).send({ error: 'Chua dang nhap' });
+    const res = await root_app.inject({ method: 'POST', url: '/api/v1/auth/logout', headers: { 'content-type': 'application/json', authorization: `Bearer ${t}`, 'idempotency-key': crypto.randomUUID() }, payload: '{}' });
+    const body = res.json();
+    if (res.statusCode >= 400 || body.ok === false) return reply.code(res.statusCode).send({ error: body.error?.message || 'Loi', code: body.error?.code, ref: body.meta?.requestId });
+    reply.header('set-cookie', 'sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
+    return { ok: true };
+  });
+  app.get('/api/me',(req, reply) => call(req, reply, 'GET', '/api/v1/auth/me', undefined, (d) => legacyUser(d.user ?? d)));
   app.get('/api/products', (req, reply) => call(req, reply, 'GET', '/api/v1/orderdesk/products'));
   app.get('/api/customers', (req, reply) => call(req, reply, 'GET', '/api/v1/orderdesk/customers'));
   app.get('/api/orders', (req, reply) => call(req, reply, 'GET', '/api/v1/orderdesk/orders?q=' + encodeURIComponent(req.query.q || '')));

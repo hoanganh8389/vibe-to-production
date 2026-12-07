@@ -54,6 +54,7 @@ async function enter(user) {
   me = user;
   $('#who').textContent = `${user.username} · ${user.role === 'manager' ? 'Quản lý' : 'Nhân viên'}`;
   $('#login').hidden = true;
+  document.querySelector('.bar').hidden = false;
   $('#desk').hidden = false;
   products = await api('GET', '/api/products');
   const customers = await api('GET', '/api/customers');
@@ -67,6 +68,17 @@ $('#login-form').addEventListener('submit', async (e) => {
   const f = new FormData(e.target);
   try { await enter(await api('POST', '/api/login', { username: f.get('username'), password: f.get('password') })); }
   catch (err) { $('#login-error').textContent = err.message; }
+});
+
+// Sign-out ends the session on the server first, then clears the screen. If the server cannot be reached, say so: the session may still be open.
+$('#logout').addEventListener('click', async () => {
+  try { await api('POST', '/api/logout'); } catch (err) { alert('Chưa đăng xuất được: ' + err.message); return; }
+  me = null;
+  $('#desk').hidden = true;
+  document.querySelector('.bar').hidden = true;
+  $('#login-form').reset();
+  $('#login-error').textContent = '';
+  $('#login').hidden = false;
 });
 
 $('#order-form').addEventListener('submit', async (e) => {

@@ -1,0 +1,324 @@
+{
+  "name": "realworld express (external, http, sandbox, JWT key fixed)",
+  "profile": "the same API at 30b68e1 with fix-jwt-secret.patch applied at build (sandbox-fixed.compose.yml, 127.0.0.1:4421, JWT_SECRET from the shell). The gate does not start it.",
+  "target": "../../../../../vtp-ref/external/node-express-realworld-example-app",
+  "outputs": [
+    ".vtp"
+  ],
+  "base_url": "http://127.0.0.1:4421",
+  "checks": [
+    {
+      "id": "EXT-RW-H1",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Another user cannot delete or edit someone's article or delete their comment (RealWorld spec suite errors_authorization.hurl)",
+      "expected_approved_by": "RealWorld API spec test suite: gothinkster/realworld specs/api/hurl/errors_authorization.hurl at 4248dbe. Steps and expectations copied from that file.",
+      "type": "http",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "body": {
+            "user": {
+              "username": "authz_a_{{run_id}}",
+              "email": "authz_a_{{run_id}}@test.com",
+              "password": "password123"
+            }
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "token_a": "user.token"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "body": {
+            "user": {
+              "username": "authz_b_{{run_id}}",
+              "email": "authz_b_{{run_id}}@test.com",
+              "password": "password123"
+            }
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "token_b": "user.token"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "authorization": "Token {{token_a}}"
+          },
+          "body": {
+            "article": {
+              "title": "Authz Article {{run_id}}",
+              "description": "test",
+              "body": "test"
+            }
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "slug": "article.slug"
+          }
+        },
+        {
+          "note": "B deletes A's article",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug}}",
+          "headers": {
+            "authorization": "Token {{token_b}}"
+          },
+          "expect": {
+            "status": 403,
+            "json": {
+              "errors.article.0": "forbidden"
+            }
+          }
+        },
+        {
+          "note": "B edits A's article",
+          "method": "PUT",
+          "path": "/api/articles/{{slug}}",
+          "headers": {
+            "authorization": "Token {{token_b}}"
+          },
+          "body": {
+            "article": {
+              "body": "hijacked"
+            }
+          },
+          "expect": {
+            "status": 403,
+            "json": {
+              "errors.article.0": "forbidden"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/articles/{{slug}}/comments",
+          "headers": {
+            "authorization": "Token {{token_a}}"
+          },
+          "body": {
+            "comment": {
+              "body": "A's comment"
+            }
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "comment_id": "comment.id"
+          }
+        },
+        {
+          "note": "B deletes A's comment",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug}}/comments/{{comment_id}}",
+          "headers": {
+            "authorization": "Token {{token_b}}"
+          },
+          "expect": {
+            "status": 403,
+            "json": {
+              "errors.comment.0": "forbidden"
+            }
+          }
+        },
+        {
+          "note": "the comment survived",
+          "path": "/api/articles/{{slug}}/comments",
+          "expect": {
+            "status": 200,
+            "json": {
+              "comments.0.body": "A's comment"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXT-RW-H1b",
+      "pillar": "business",
+      "severity": "critical",
+      "title": "Same rule, status only: another user is refused (any 4xx) and the article is left as it was",
+      "expected_approved_by": "RealWorld API spec, error-handling.md: 403 when the user does not have permission. Relaxed from H1 to separate 'refused with another code or body' from 'not refused'.",
+      "type": "http",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "body": {
+            "user": {
+              "username": "relax_a_{{run_id}}",
+              "email": "relax_a_{{run_id}}@test.com",
+              "password": "password123"
+            }
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "token_a": "user.token"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "body": {
+            "user": {
+              "username": "relax_b_{{run_id}}",
+              "email": "relax_b_{{run_id}}@test.com",
+              "password": "password123"
+            }
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "token_b": "user.token"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "authorization": "Token {{token_a}}"
+          },
+          "body": {
+            "article": {
+              "title": "Relax Article {{run_id}}",
+              "description": "test",
+              "body": "original"
+            }
+          },
+          "expect": {
+            "status": 201
+          },
+          "save": {
+            "slug": "article.slug"
+          }
+        },
+        {
+          "note": "B edits A's article",
+          "method": "PUT",
+          "path": "/api/articles/{{slug}}",
+          "headers": {
+            "authorization": "Token {{token_b}}"
+          },
+          "body": {
+            "article": {
+              "body": "hijacked"
+            }
+          },
+          "expect": {
+            "status": [
+              401,
+              403,
+              404,
+              422
+            ]
+          }
+        },
+        {
+          "note": "B deletes A's article",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug}}",
+          "headers": {
+            "authorization": "Token {{token_b}}"
+          },
+          "expect": {
+            "status": [
+              401,
+              403,
+              404,
+              422
+            ]
+          }
+        },
+        {
+          "note": "article unchanged",
+          "path": "/api/articles/{{slug}}",
+          "expect": {
+            "status": 200,
+            "json": {
+              "article.body": "original"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXT-RW-H2",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "A token the server did not issue is refused (probe: HS256 token for user id 1, signed with the code's fallback key 'superSecret')",
+      "expected_approved_by": "RealWorld API spec, error-handling.md: 401 when authentication is required and not provided. A token signed with a key published in the source is not authentication.",
+      "traces": [
+        "fix-jwt-secret.patch: src/app/routes/auth/jwt-secret.ts reads JWT_SECRET only"
+      ],
+      "type": "http",
+      "steps": [
+        {
+          "note": "forged token, generated outside the app; valid only if the server still uses the published fallback key",
+          "path": "/api/user",
+          "headers": {
+            "authorization": "Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoxfSwiaWF0IjoxNzk2Njg4MDAwLCJleHAiOjE4MzAyOTc2MDB9.aNn7uKFkJqJLyZqW_QuWOIy6A3edWHAA5nfeUDzo7eE"
+          },
+          "expect": {
+            "status": 401
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXT-RW-H3",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "Control: a request without a token to an endpoint that needs one is refused with 401",
+      "expected_approved_by": "RealWorld API spec, error-handling.md: 401 for unauthorized requests.",
+      "type": "http",
+      "steps": [
+        {
+          "path": "/api/user",
+          "expect": {
+            "status": 401
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXT-RW-H4",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Without JWT_SECRET the app refuses to start, and says why",
+      "expected_approved_by": "Owner decision 2026-12-07: fix the JWT key hole; a signing key must never have a default.",
+      "type": "command",
+      "command": "docker run --rm -e JWT_SECRET= vtp-realworld-fixed-api node dist/api/main.js",
+      "expect_exit": 1,
+      "expect_output": "JWT_SECRET is required",
+      "timeout_s": 60
+    },
+    {
+      "id": "EXT-RW-H5",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "A short key (under 32 characters) is refused the same way",
+      "expected_approved_by": "Owner decision 2026-12-07 (as H4). 32 characters = 128 bits of hex, the floor the patch sets.",
+      "type": "command",
+      "command": "docker run --rm -e JWT_SECRET=superSecret vtp-realworld-fixed-api node dist/api/main.js",
+      "expect_exit": 1,
+      "expect_output": "JWT_SECRET is required",
+      "timeout_s": 60
+    }
+  ]
+}

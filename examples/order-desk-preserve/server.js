@@ -54,9 +54,17 @@ function readBody(req) {
   });
 }
 
+// AT-16: a session lives on the server and ends there: on sign-out, or 8 hours after sign-in.
+const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+function sessionId(req) {
+  return /(?:^|;\s*)sid=([a-f0-9]+)/.exec(req.headers.cookie || '')?.[1];
+}
 function currentUser(req) {
-  const m = /sid=([a-f0-9]+)/.exec(req.headers.cookie || '');
-  return m ? sessions.get(m[1]) : undefined;
+  const sid = sessionId(req);
+  const s = sid && sessions.get(sid);
+  if (!s) return undefined;
+  if (Date.now() > s.expires) { sessions.delete(sid); return undefined; }
+  return s.user;
 }
 
 // Business rule: total = sum(qty * unit_price) reduced by the discount, rounded to whole dong.
@@ -86,9 +94,15 @@ route('POST', /^\/api\/login$/, async (req, res) => {
   if (!row || !verifyPassword(String(password || ''), row.stored)) return send(res, 401, { error: 'Sai ten dang nhap hoac mat khau' });
   const user = { id: row.id, username: row.username, role: row.role };
   const sid = crypto.createHmac('sha256', SESSION_SECRET).update(String(Date.now()) + username).digest('hex');
-  sessions.set(sid, user);
-  res.setHeader('set-cookie', `sid=${sid}; Path=/; HttpOnly; SameSite=Lax`);
+  sessions.set(sid, { user, expires: Date.now() + SESSION_TTL_MS });
+  res.setHeader('set-cookie', `sid=${sid}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_TTL_MS / 1000}`);
   send(res, 200, user);
+});
+
+route('POST', /^\/api\/logout$/, (req, res) => {
+  sessions.delete(sessionId(req));
+  res.setHeader('set-cookie', 'sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
+  send(res, 200, { ok: true });
 });
 
 route('GET', /^\/api\/me$/, (req, res, user) => send(res, 200, user));

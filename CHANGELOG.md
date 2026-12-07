@@ -11,6 +11,9 @@ First public working tree. Nothing has been released or published to a registry.
 - `vtp gate`: fail-closed gates over four pillars.
   - HTTP actors, form bodies, header expectations, login expectations, control steps.
   - `reset` before each check, `--order reverse`.
+- Gate: `expect_output` on command checks; `save: { x: "cookie:sid" }` and per-step `cookies` to replay a session after sign-out; `{{name}}` in expectations.
+- Default sign-in set (AT-08, 12, 16, 17, 18) and a default sign-in screen in both Order Desk branches; sign-out revokes the session on the server (OpenSilk: `core.auth.logout`).
+- RealWorld: `fix-jwt-secret.patch` and `sandbox-fixed.compose.yml`; the forged-token check goes from FAIL to PASS.
 - `vtp compare`: check-by-check comparison of two gate reports. It refuses reports older than their source.
 - `vtp docs`: a manual and screenshots generated from a real run, marked DRAFT unless the gate passed on the same source.
 - `vtp passport`: release-candidate page. Every claim must point to a passed check.

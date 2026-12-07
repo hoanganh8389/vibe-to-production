@@ -7,21 +7,30 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header class="bar">
+  <section id="login" class="login-wrap">
+    <form id="login-form" class="login-card">
+      <div class="login-head">
+        <span class="login-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </span>
+        <div>
+          <h1>Đăng nhập Order Desk</h1>
+          <div class="login-sub">Đơn hàng, khách hàng, doanh thu</div>
+        </div>
+      </div>
+      <label>Tên đăng nhập <input name="username" autocomplete="username" required autofocus></label>
+      <label>Mật khẩu <input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="primary block" type="submit">Đăng nhập</button>
+    </form>
+  </section>
+
+  <header class="bar" hidden>
     <div class="brand"><span class="logo">OD</span> Order Desk <small>Sổ đơn hàng</small></div>
-    <div id="who" class="who"></div>
+    <div class="who-box"><span id="who" class="who"></span> <button id="logout" type="button" class="ghost">Đăng xuất</button></div>
   </header>
 
   <main>
-    <section id="login" class="card narrow">
-      <h1>Đăng nhập</h1>
-      <form id="login-form">
-        <label>Tên đăng nhập <input name="username" autocomplete="username" required></label>
-        <label>Mật khẩu <input name="password" type="password" autocomplete="current-password" required></label>
-        <button class="primary" type="submit">Vào sổ</button>
-        <p id="login-error" class="error" role="alert"></p>
-      </form>
-    </section>
 
     <section id="desk" hidden>
       <div class="grid">

@@ -102,7 +102,7 @@ Moving to another stack is one option among four routes, and it has to earn its 
 | refactor | replace foundation parts one at a time |
 | recompose | keep the screen and the rules, put them on a shared foundation such as [OpenSilk](https://github.com/hoanganh8389/open-silk) |
 
-The fixture was taken down two of these routes and measured: [docs/research/POC-RESULTS.md](docs/research/POC-RESULTS.md). Both pass the same 17 checks with the screen unchanged. For that small scope, hardening in place was the cheaper correct answer; the page says when the other route wins.
+The fixture was taken down two of these routes and measured: [docs/research/POC-RESULTS.md](docs/research/POC-RESULTS.md). Both pass the same 20 checks with the same screen. The original screen was kept unchanged through the comparison; on 2026-12-07 both branches got the default sign-in and sign-out screen, and the three checks for it. For that small scope, hardening in place was the cheaper correct answer; the page says when the other route wins.
 
 ## What this repository reuses instead of rebuilding
 

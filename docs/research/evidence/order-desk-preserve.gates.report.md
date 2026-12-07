@@ -1,9 +1,9 @@
 # Gate report - order-desk (preserve)
 
-**Verdict: PASS** (16 PASS, 1 NOT_APPLICABLE)
+**Verdict: PASS** (19 PASS, 1 NOT_APPLICABLE)
 
-- Run: LOCAL, 2026-12-07T12:12:05.935Z, Node v24.15.0, win32 10.0.26300
-- Source: `order-desk-preserve` tree `ca6a1884037698a6` (not a commit)
+- Run: LOCAL, 2026-12-07T14:59:03.195Z, Node v24.15.0, win32 10.0.26300
+- Source: `order-desk-preserve` tree `369b3c608ebd0144` commit `6fd47119b1` (dirty)
 - Per pillar: business PASS | technical PASS | documentation PASS | commercial PASS
 
 | Check | Pillar | Severity | Result | Traces | Detail |
@@ -25,5 +25,8 @@
 | AT-13 Accounting impact | business | critical | **NOT_APPLICABLE** |  | Scope is the order book only: no invoice, payment, stock or ledger posting. If any is added, this check becomes required and goes through Open-Ke toan. |
 | AT-14 User manual generated from an accepted run of this version | documentation | major | **PASS** |  |  |
 | AT-15 License text present | commercial | major | **PASS** |  |  |
+| AT-16 Sign-out ends the session on the server: the old session cookie, replayed, is refused | technical | critical | **PASS** |  |  |
+| AT-17 A wrong password is refused, with the same message as an unknown user | technical | major | **PASS** |  |  |
+| AT-18 The screen has a sign-in form and a sign-out button | business | major | **PASS** |  |  |
 
 A PASS here covers only the checks listed, on this source tree. It is not a certification.

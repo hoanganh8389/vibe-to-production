@@ -223,6 +223,28 @@ Measured:
 
 The test for this was written together with the code. It was not first seen failing on the old code; the old `compare` never returned 2, so it could not have passed.
 
+## 6f. Fixing the RealWorld JWT key (owner request, 2026-12-07)
+
+The fix is `docs/research/external/realworld/fix-jwt-secret.patch`: one new file reads `JWT_SECRET`, refuses a missing key or one under 32 characters, and the two places that had `|| 'superSecret'` use it. The clone is not changed: `sandbox-fixed.compose.yml` applies the patch at build time, checks that `superSecret` is gone from `src`, and takes the key from the shell (`RW_JWT_SECRET`), never from a file.
+
+Run on 2026-12-07, LOCAL, Docker, `127.0.0.1:4421` only. Gate file `gates-http-fixed.json` = the same checks as §6b plus two start-up checks. Reports in `docs/research/evidence/external-realworld-http-fixed/`.
+
+| Check | Before (§6b) | After the patch |
+|---|---|---|
+| H1 authorization, spec suite | FAIL (error body shape) | FAIL, same step: not related to the key |
+| H1b authorization, status only | PASS | PASS |
+| **H2 forged token for user 1** | **FAIL (accepted)** | **PASS (401)** |
+| H3 control, no token | PASS | PASS |
+| H4 no `JWT_SECRET`: refuses to start, says why | not checked | PASS |
+| H5 `JWT_SECRET=superSecret` (short): refused the same way | not checked | PASS |
+
+Limits:
+
+- H2 discriminates only because user 1 exists: H1 runs first on a fresh database and creates it. On the unpatched app the same token was accepted.
+- The static `fallback-secret` check was not rerun on the patched tree, because the patch is applied inside the image. The build step `! grep -rn "superSecret" src` is the evidence that the literal is gone.
+- On Windows the clone was checked out with CRLF line ends; the patch is LF. The build normalizes both before patching. This is noted because a patch that silently fails to apply would leave the hole.
+- Not sent upstream. That is the owner's decision.
+
 ## 7. Not done
 
 - Nothing open from this round. Pending owner decisions are in `docs/handoff/BAN-GIAO.md`.

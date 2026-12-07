@@ -55,7 +55,9 @@ class Actor {
     const fill = (v) => JSON.parse(JSON.stringify(v ?? null).replace(/\{\{(\w+)\}\}/g, (_, k) => String(vars[k] ?? '')));
     const url = this.base + String(step.path).replace(/\{\{(\w+)\}\}/g, (_, k) => encodeURIComponent(String(vars[k] ?? '')));
     const headers = fill({ ...this.headers, ...(step.headers || {}) });
-    if (this.cookies.size) headers.cookie = [...this.cookies].map(([k, v]) => `${k}=${v}`).join('; ');
+    // step.cookies overrides the jar for this request only: replaying a cookie the server has since cleared is how a logout is tested.
+    const jar = new Map([...this.cookies, ...Object.entries(fill(step.cookies || {}))]);
+    if (jar.size) headers.cookie = [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
     let body;
     if (step.body !== undefined) { headers['content-type'] = 'application/json'; body = JSON.stringify(fill(step.body)); }
     else if (step.form !== undefined) { headers['content-type'] = 'application/x-www-form-urlencoded'; body = new URLSearchParams(fill(step.form)).toString(); }
@@ -66,6 +68,11 @@ class Actor {
     return { status: res.status, text, json, headers: Object.fromEntries(res.headers) };
   }
 }
+
+// Fills {{var}} in every string of a value, string by string, so a saved value with quotes cannot break the structure.
+const fillDeep = (v, vars) => typeof v === 'string' ? v.replace(/\{\{(\w+)\}\}/g, (_, k) => String(vars[k] ?? ''))
+  : Array.isArray(v) ? v.map((x) => fillDeep(x, vars))
+  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillDeep(x, vars)])) : v;
 
 async function runHttp(check, ctx) {
   const actors = {};
@@ -89,8 +96,10 @@ async function runHttp(check, ctx) {
       }
     }
     const res = await actors[name].call(step, vars);
-    for (const [k, p] of Object.entries(step.save || {})) vars[k] = get(res.json, p);
-    const problems = step.expect ? matchExpect(step.expect, res) : [];
+    // "cookie:<name>" saves a cookie from the actor's jar; anything else is a path in the JSON body.
+    for (const [k, p] of Object.entries(step.save || {})) vars[k] = String(p).startsWith('cookie:') ? actors[name].cookies.get(String(p).slice(7)) : get(res.json, p);
+    // Expectations may compare with a value saved earlier in the check ("the same message as before").
+    const problems = step.expect ? matchExpect(fillDeep(step.expect, vars), res) : [];
     trail.push({ step: i + 1, as: name, request: `${step.method || 'GET'} ${step.path}`, status: res.status, note: step.note, problems });
     // A control step proves the setup (sign-in, seed data). When it fails, the app has not been tested yet.
     if (problems.length && step.control) return { status: 'BLOCKED', failed_step: i + 1, detail: `control step ${i + 1} (${step.note || step.path}) failed, so the setup is in question, not the app: ${problems.join('; ')}`, trail };
@@ -104,8 +113,13 @@ function runCommand(check, ctx) {
   const r = spawnSync(check.command, { shell: true, cwd: ctx.cwd, encoding: 'utf8', timeout: (check.timeout_s || 300) * 1000 });
   if (r.error) return { status: 'BLOCKED', detail: `command did not run: ${r.error.message}`, command: check.command };
   const want = check.expect_exit ?? 0;
-  const tail = (r.stdout + r.stderr).trim().split(/\r?\n/).slice(-6).join('\n');
-  return { status: r.status === want ? 'PASS' : 'FAIL', detail: r.status === want ? undefined : `exit ${r.status}, expected ${want}`, command: check.command, exit_code: r.status, output_tail: tail };
+  const out = (r.stdout || '') + (r.stderr || '');
+  const tail = out.trim().split(/\r?\n/).slice(-6).join('\n');
+  const base = { command: check.command, exit_code: r.status, output_tail: tail };
+  if (r.status !== want) return { status: 'FAIL', detail: `exit ${r.status}, expected ${want}`, ...base };
+  // expect_output: the exit code alone cannot tell "refused for the right reason" from "crashed for another one".
+  if (check.expect_output && !new RegExp(check.expect_output).test(out)) return { status: 'FAIL', detail: `output does not match /${check.expect_output}/`, ...base };
+  return { status: 'PASS', ...base };
 }
 
 function runIntake(check, ctx) {

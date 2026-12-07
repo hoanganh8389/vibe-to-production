@@ -6,7 +6,7 @@ Căn cứ: `docs/research/ECOSYSTEM-AUDIT.md`, `docs/research/OPENSILK-GAPS.md`,
 
 ## 1. Kết luận chính
 
-1. **PoC lắp ghép đạt mà không sửa một dòng lõi.** App `examples/order-desk-opensilk` cài lõi từ tarball phát hành, chạy qua Runner, giữ nguyên giao diện cũ từng byte, nhập dữ liệu cũ đối soát khớp 10/10, và đạt cùng 17 ca kiểm với bản gia cố tại chỗ. Đây là một fixture tổng hợp, chưa phải consumer thật.
+1. **PoC lắp ghép đạt mà không sửa một dòng lõi.** App `examples/order-desk-opensilk` cài lõi từ tarball phát hành, chạy qua Runner, giữ nguyên giao diện cũ từng byte, nhập dữ liệu cũ đối soát khớp 10/10, và đạt cùng 17 ca kiểm với bản gia cố tại chỗ (nay 20 ca, thêm AT-16…18 về đăng nhập, đăng xuất ngày 2026-12-07; vẫn giống nhau). Đây là một fixture tổng hợp, chưa phải consumer thật.
 2. **Phần lớn việc của 0.47 là tài liệu và mẫu, không phải mã lõi.** Trong 11 điểm vướng, 8 điểm xử lý được ngoài lõi hoặc bằng tài liệu. Chỉ 2 điểm là ứng viên mở rộng tối thiểu, và cả hai cần consumer thứ hai trước khi xét.
 3. **Không nên mở phase mới.** Repo có PHASE-001…006 (ba chữ số); UAR là workstream nối PHASE-004 W3 và PHASE-005. Nội dung 0.47 trùng phần lớn với UAR-05A/05B/05C và UAR-AT-26/27/30.
 

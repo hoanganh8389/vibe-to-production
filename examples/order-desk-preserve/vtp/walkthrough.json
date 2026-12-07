@@ -7,42 +7,232 @@
   "locale": "vi-VN",
   "intro": "Order Desk là sổ đơn hàng cho cửa hàng nhỏ: tạo đơn, xác nhận, huỷ và xem doanh thu theo ngày.",
   "flows": [
-    { "id": "tao-don", "title": "Nhân viên tạo và xác nhận đơn", "role": "Nhân viên", "traces": ["AT-01", "AT-03"], "steps": [
-      { "do": "goto", "path": "/" },
-      { "do": "fill", "selector": "input[name=username]", "value": "lan", "say": "Mở Order Desk và nhập tên đăng nhập, mật khẩu." },
-      { "do": "fill", "selector": "input[name=password]", "value": "lan123" },
-      { "do": "shot", "name": "dang-nhap", "caption": "Màn hình đăng nhập" },
-      { "do": "click", "selector": "#login-form button", "say": "Bấm **Vào sổ**." },
-      { "do": "expect", "selector": "#who", "text": "Nhân viên" },
-      { "do": "select", "selector": "#customer", "option": { "label": "Quan An Bep Nha" }, "say": "Ở khung **Tạo đơn mới**, chọn khách hàng." },
-      { "do": "fill", "selector": "input[data-product='1']", "value": 2, "say": "Nhập số lượng cho từng mặt hàng. Ô **Tạm tính** cập nhật ngay." },
-      { "do": "fill", "selector": "input[data-product='2']", "value": 3 },
-      { "do": "fill", "selector": "#discount", "value": 10, "say": "Nhập giảm giá nếu có. Giảm trên 10% cần quản lý tạo đơn." },
-      { "do": "expect", "selector": "#preview", "text": "697.500" },
-      { "do": "shot", "name": "tao-don", "caption": "Đơn mới: 2 bánh kem + 3 bánh mì, giảm 10%, tạm tính 697.500 đ" },
-      { "do": "click", "selector": "#order-form button", "say": "Bấm **Lưu đơn nháp**. Đơn xuất hiện đầu danh sách với trạng thái *Nháp*." },
-      { "do": "expect", "selector": "tr[data-code='DH-0005']", "text": "697.500" },
-      { "do": "click", "selector": "tr[data-code='DH-0005'] button[data-act=confirm]", "say": "Bấm **Xác nhận** trên dòng đơn. Đơn đã xác nhận được tính vào doanh thu." },
-      { "do": "expect", "selector": "tr[data-code='DH-0005']", "text": "Đã xác nhận" },
-      { "do": "shot", "name": "da-xac-nhan", "caption": "Đơn DH-0005 đã xác nhận" },
-      { "do": "expect-absent", "selector": "tr[data-code='DH-0005'] button", "text": "Huỷ đơn" }
-    ] },
-    { "id": "huy-don", "title": "Quản lý huỷ đơn đã xác nhận", "role": "Quản lý", "traces": ["AT-07"], "steps": [
-      { "do": "goto", "path": "/" },
-      { "do": "fill", "selector": "input[name=username]", "value": "minh", "say": "Đăng nhập bằng tài khoản quản lý." },
-      { "do": "fill", "selector": "input[name=password]", "value": "minh123" },
-      { "do": "click", "selector": "#login-form button" },
-      { "do": "expect", "selector": "#who", "text": "Quản lý" },
-      { "do": "expect", "selector": "tr[data-code='DH-0001'] button", "text": "Huỷ đơn" },
-      { "do": "shot", "name": "nut-huy", "caption": "Chỉ quản lý thấy nút Huỷ đơn trên đơn đã xác nhận; máy chủ cũng từ chối yêu cầu huỷ của nhân viên" },
-      { "do": "click", "selector": "tr[data-code='DH-0001'] button[data-act=cancel]", "say": "Bấm **Huỷ đơn** trên đơn cần huỷ. Đơn chuyển sang *Đã huỷ* và không còn tính vào doanh thu." },
-      { "do": "expect", "selector": "tr[data-code='DH-0001']", "text": "Đã huỷ" },
-      { "do": "shot", "name": "da-huy", "selector": "#report", "caption": "Doanh thu ngày 2026-11-01 sau khi huỷ DH-0001" }
-    ] }
+    {
+      "id": "tao-don",
+      "title": "Nhân viên tạo và xác nhận đơn",
+      "role": "Nhân viên",
+      "traces": [
+        "AT-01",
+        "AT-03"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "path": "/"
+        },
+        {
+          "do": "fill",
+          "selector": "input[name=username]",
+          "value": "lan",
+          "say": "Mở Order Desk và nhập tên đăng nhập, mật khẩu."
+        },
+        {
+          "do": "fill",
+          "selector": "input[name=password]",
+          "value": "lan123"
+        },
+        {
+          "do": "shot",
+          "name": "dang-nhap",
+          "caption": "Màn hình đăng nhập"
+        },
+        {
+          "do": "click",
+          "selector": "#login-form button",
+          "say": "Bấm **Đăng nhập**."
+        },
+        {
+          "do": "expect",
+          "selector": "#who",
+          "text": "Nhân viên"
+        },
+        {
+          "do": "select",
+          "selector": "#customer",
+          "option": {
+            "label": "Quan An Bep Nha"
+          },
+          "say": "Ở khung **Tạo đơn mới**, chọn khách hàng."
+        },
+        {
+          "do": "fill",
+          "selector": "input[data-product='1']",
+          "value": 2,
+          "say": "Nhập số lượng cho từng mặt hàng. Ô **Tạm tính** cập nhật ngay."
+        },
+        {
+          "do": "fill",
+          "selector": "input[data-product='2']",
+          "value": 3
+        },
+        {
+          "do": "fill",
+          "selector": "#discount",
+          "value": 10,
+          "say": "Nhập giảm giá nếu có. Giảm trên 10% cần quản lý tạo đơn."
+        },
+        {
+          "do": "expect",
+          "selector": "#preview",
+          "text": "697.500"
+        },
+        {
+          "do": "shot",
+          "name": "tao-don",
+          "caption": "Đơn mới: 2 bánh kem + 3 bánh mì, giảm 10%, tạm tính 697.500 đ"
+        },
+        {
+          "do": "click",
+          "selector": "#order-form button",
+          "say": "Bấm **Lưu đơn nháp**. Đơn xuất hiện đầu danh sách với trạng thái *Nháp*."
+        },
+        {
+          "do": "expect",
+          "selector": "tr[data-code='DH-0005']",
+          "text": "697.500"
+        },
+        {
+          "do": "click",
+          "selector": "tr[data-code='DH-0005'] button[data-act=confirm]",
+          "say": "Bấm **Xác nhận** trên dòng đơn. Đơn đã xác nhận được tính vào doanh thu."
+        },
+        {
+          "do": "expect",
+          "selector": "tr[data-code='DH-0005']",
+          "text": "Đã xác nhận"
+        },
+        {
+          "do": "shot",
+          "name": "da-xac-nhan",
+          "caption": "Đơn DH-0005 đã xác nhận"
+        },
+        {
+          "do": "expect-absent",
+          "selector": "tr[data-code='DH-0005'] button",
+          "text": "Huỷ đơn"
+        }
+      ]
+    },
+    {
+      "id": "huy-don",
+      "title": "Quản lý huỷ đơn đã xác nhận",
+      "role": "Quản lý",
+      "traces": [
+        "AT-07"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "path": "/"
+        },
+        {
+          "do": "fill",
+          "selector": "input[name=username]",
+          "value": "minh",
+          "say": "Đăng nhập bằng tài khoản quản lý."
+        },
+        {
+          "do": "fill",
+          "selector": "input[name=password]",
+          "value": "minh123"
+        },
+        {
+          "do": "click",
+          "selector": "#login-form button"
+        },
+        {
+          "do": "expect",
+          "selector": "#who",
+          "text": "Quản lý"
+        },
+        {
+          "do": "expect",
+          "selector": "tr[data-code='DH-0001'] button",
+          "text": "Huỷ đơn"
+        },
+        {
+          "do": "shot",
+          "name": "nut-huy",
+          "caption": "Chỉ quản lý thấy nút Huỷ đơn trên đơn đã xác nhận; máy chủ cũng từ chối yêu cầu huỷ của nhân viên"
+        },
+        {
+          "do": "click",
+          "selector": "tr[data-code='DH-0001'] button[data-act=cancel]",
+          "say": "Bấm **Huỷ đơn** trên đơn cần huỷ. Đơn chuyển sang *Đã huỷ* và không còn tính vào doanh thu."
+        },
+        {
+          "do": "expect",
+          "selector": "tr[data-code='DH-0001']",
+          "text": "Đã huỷ"
+        },
+        {
+          "do": "shot",
+          "name": "da-huy",
+          "selector": "#report",
+          "caption": "Doanh thu ngày 2026-11-01 sau khi huỷ DH-0001"
+        }
+      ]
+    },
+    {
+      "id": "dang-xuat",
+      "title": "Đăng xuất",
+      "role": "Mọi người dùng",
+      "traces": [
+        "AT-16",
+        "AT-18"
+      ],
+      "steps": [
+        {
+          "do": "goto",
+          "path": "/"
+        },
+        {
+          "do": "fill",
+          "selector": "input[name=username]",
+          "value": "lan",
+          "say": "Đăng nhập như thường lệ."
+        },
+        {
+          "do": "fill",
+          "selector": "input[name=password]",
+          "value": "lan123"
+        },
+        {
+          "do": "click",
+          "selector": "#login-form button"
+        },
+        {
+          "do": "expect",
+          "selector": "#who",
+          "text": "Nhân viên"
+        },
+        {
+          "do": "shot",
+          "name": "nut-dang-xuat",
+          "selector": ".bar",
+          "caption": "Nút Đăng xuất ở góc trên bên phải"
+        },
+        {
+          "do": "click",
+          "selector": "#logout",
+          "say": "Bấm **Đăng xuất** ở góc trên bên phải. Phiên đăng nhập kết thúc trên máy chủ: dùng lại phiên cũ cũng bị từ chối."
+        },
+        {
+          "do": "expect",
+          "selector": "#login-form button",
+          "text": "Đăng nhập"
+        },
+        {
+          "do": "shot",
+          "name": "da-dang-xuat",
+          "caption": "Sau khi đăng xuất, màn hình quay về trang đăng nhập"
+        }
+      ]
+    }
   ],
   "limits": [
     "Một cửa hàng, một sổ: chưa có nhiều chi nhánh.",
     "Chưa có hoá đơn, thanh toán, tồn kho hay hạch toán kế toán.",
-    "Phiên đăng nhập giữ trong bộ nhớ: khởi động lại máy chủ thì phải đăng nhập lại."
+    "Phiên đăng nhập giữ trong bộ nhớ, hết hạn sau 8 giờ: khởi động lại máy chủ thì phải đăng nhập lại."
   ]
 }

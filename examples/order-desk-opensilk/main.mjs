@@ -1,5 +1,5 @@
 // Order Desk on the released OpenSilk core (route: recompose).
-//  - public/ is the original screen, byte for byte. It still calls the legacy paths (/api/login, /api/orders...).
+//  - public/ is the same screen as order-desk-preserve (sign-in and sign-out added 2026-12-07). It calls the legacy paths (/api/login, /api/logout, /api/orders...).
 //  - legacy-adapter.mjs translates those calls into module actions. No business rule lives in the adapter.
 //  - Deep imports of @bizcity/platform below are the gaps recorded in docs/research/OPENSILK-GAPS.md (G-2).
 import { createServer } from '@bizcity/server';

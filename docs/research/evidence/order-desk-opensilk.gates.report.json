@@ -3,19 +3,24 @@
   "gate": "order-desk (recompose on OpenSilk v0.8.0-beta.10)",
   "profile": "internal-tool: single tenant, signed-in staff, no payment, no personal data beyond customer name and phone",
   "run": {
-    "at": "2026-12-07T12:12:17.808Z",
+    "at": "2026-12-07T15:05:20.756Z",
     "where": "LOCAL",
     "node": "v24.15.0",
     "platform": "win32 10.0.26300",
     "base_url": "http://127.0.0.1:4321",
-    "allow_run": true
+    "allow_run": true,
+    "order": "declared",
+    "reset": null
   },
   "source": {
     "root": "order-desk-opensilk",
     "tracked": true,
-    "commit": null,
+    "commit": "6fd47119b1c0a4d8c42d1a7a217d85953e7f410e",
     "dirty": true,
-    "tree_digest": "8fc348a4df75e798699befd1f1712f06986d68045d6c08b77d25acfb48c311f9"
+    "tree_digest": "69550af1beccec8f67a6d27d46171533e8f171f598108813979910b260d7f32e",
+    "exclude": [
+      "docs/manual"
+    ]
   },
   "verdict": "PASS",
   "by_pillar": {
@@ -25,7 +30,7 @@
     "commercial": "PASS"
   },
   "count": {
-    "PASS": 16,
+    "PASS": 19,
     "FAIL": 0,
     "BLOCKED": 0,
     "NOT_APPLICABLE": 1,
@@ -383,6 +388,100 @@
       "traces": [],
       "required": true,
       "status": "PASS"
+    },
+    {
+      "id": "AT-16",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Sign-out ends the session on the server: the old session cookie, replayed, is refused",
+      "traces": [],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "anonymous",
+          "request": "POST /api/login",
+          "status": 200,
+          "note": "sign in",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "anonymous",
+          "request": "GET /api/me",
+          "status": 200,
+          "note": "signed in",
+          "problems": []
+        },
+        {
+          "step": 3,
+          "as": "anonymous",
+          "request": "POST /api/logout",
+          "status": 200,
+          "note": "sign out",
+          "problems": []
+        },
+        {
+          "step": 4,
+          "as": "anonymous",
+          "request": "GET /api/me",
+          "status": 401,
+          "note": "the browser forgot the session",
+          "problems": []
+        },
+        {
+          "step": 5,
+          "as": "anonymous",
+          "request": "GET /api/me",
+          "status": 401,
+          "note": "the old session cookie, replayed after sign-out",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-17",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "A wrong password is refused, with the same message as an unknown user",
+      "traces": [],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "anonymous",
+          "request": "POST /api/login",
+          "status": 401,
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "anonymous",
+          "request": "POST /api/login",
+          "status": 401,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-18",
+      "pillar": "business",
+      "severity": "major",
+      "title": "The screen has a sign-in form and a sign-out button",
+      "traces": [],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "anonymous",
+          "request": "GET /",
+          "status": 200,
+          "problems": []
+        }
+      ]
     }
   ]
 }

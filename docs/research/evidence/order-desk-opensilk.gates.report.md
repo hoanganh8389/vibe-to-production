@@ -1,9 +1,9 @@
 # Gate report - order-desk (recompose on OpenSilk v0.8.0-beta.10)
 
-**Verdict: PASS** (16 PASS, 1 NOT_APPLICABLE)
+**Verdict: PASS** (19 PASS, 1 NOT_APPLICABLE)
 
-- Run: LOCAL, 2026-12-07T12:12:17.808Z, Node v24.15.0, win32 10.0.26300
-- Source: `order-desk-opensilk` tree `8fc348a4df75e798` (not a commit)
+- Run: LOCAL, 2026-12-07T15:05:20.756Z, Node v24.15.0, win32 10.0.26300
+- Source: `order-desk-opensilk` tree `69550af1beccec8f` commit `6fd47119b1` (dirty)
 - Per pillar: business PASS | technical PASS | documentation PASS | commercial PASS
 
 | Check | Pillar | Severity | Result | Traces | Detail |
@@ -25,5 +25,8 @@
 | AT-13 Accounting impact | business | critical | **NOT_APPLICABLE** |  | Scope is the order book only: no invoice, payment, stock or ledger posting. If any is added, this check becomes required and goes through Open-Ke toan. |
 | AT-14 User manual generated from an accepted run of this version | documentation | major | **PASS** |  |  |
 | AT-15 License text present | commercial | major | **PASS** |  |  |
+| AT-16 Sign-out ends the session on the server: the old session cookie, replayed, is refused | technical | critical | **PASS** |  |  |
+| AT-17 A wrong password is refused, with the same message as an unknown user | technical | major | **PASS** |  |  |
+| AT-18 The screen has a sign-in form and a sign-out button | business | major | **PASS** |  |  |
 
 A PASS here covers only the checks listed, on this source tree. It is not a certification.

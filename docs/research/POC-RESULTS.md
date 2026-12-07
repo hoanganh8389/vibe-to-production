@@ -8,9 +8,9 @@ Date 2026-12-07. Every result here is a **LOCAL** run on one machine (Windows 11
 |---|---|---|---|
 | Folder | `examples/legacy-order-desk` | `examples/order-desk-preserve` | `examples/order-desk-opensilk` |
 | Stack | Node `http` + SQLite, no dependency | same | OpenSilk core `v0.8.0-beta.10` release tarballs (Runner + module SDK), PostgreSQL |
-| Screen (`public/`) | original | unchanged | unchanged, byte for byte |
+| Screen (`public/`) | original | unchanged until 2026-12-07, then the default sign-in / sign-out screen | same file as preserve |
 
-Both branches start from the same source, the same approved rule table (BR-1…BR-5), the same gate file (17 checks) and the same UI walkthrough. The gate file and the walkthrough are identical in the two branches except for the service start command and port.
+Both branches start from the same source, the same approved rule table (BR-1…BR-5), the same gate file (17 checks; 20 since AT-16…18 were added on 2026-12-07) and the same UI walkthrough. The gate file and the walkthrough are identical in the two branches except for the service start command and port.
 
 The source has six planted defects (answer key: `examples/legacy-order-desk/FIXTURE-DEFECTS.md`, excluded from the audit by `.vtpignore`).
 
@@ -25,7 +25,8 @@ Command: `node scripts/vtp.mjs gate examples/<app>/vtp/gates.json --allow-run ye
 | Accounting (AT-13) | NOT_APPLICABLE, reason recorded | same | same |
 | Manual from an accepted run (AT-14) | BLOCKED | PASS | PASS |
 | License text (AT-15) | BLOCKED | PASS | PASS |
-| **Verdict** | **FAIL** | **PASS** (16 PASS, 1 N/A) | **PASS** (16 PASS, 1 N/A) |
+| Sign-in / sign-out (AT-16…18, added 2026-12-07) | not run | 3 PASS | 3 PASS |
+| **Verdict** | **FAIL** | **PASS** (19 PASS, 1 N/A) | **PASS** (19 PASS, 1 N/A) |
 
 The walkthrough (`vtp docs`) produced the same two flows and five real screenshots on both branches.
 

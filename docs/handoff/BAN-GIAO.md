@@ -9,7 +9,7 @@ Ngày 2026-12-07. Người làm: phiên Claude theo brief `01-VIBE-TO-PRODUCTION
 | VTP-00 audit | 12 repo ghim commit, ma trận tái sử dụng, 19 công cụ ngoài được xét | `docs/research/ECOSYSTEM-AUDIT.md`, `TOOL-DECISIONS.md`, `raw/` |
 | VTP-01 trích xuất chỉ đọc | intake, chỉ mục bằng chứng có `path:line`, che giá trị bí mật, cờ văn bản điều khiển agent | `scripts/lib/intake.mjs`, `extract.mjs` |
 | VTP-02 AS-IS, TO-BE, kế hoạch | tài liệu nghiệp vụ qua `clone-everything check` đạt READY; sidecar truy vết; kế hoạch 5 quyết định có kiểm | `examples/legacy-order-desk/vtp/` , `provenance.mjs`, `plan.mjs` |
-| VTP-03 PoC lắp ghép OpenSilk | app độc lập trên tarball `v0.8.0-beta.10`, giữ UI từng byte, nhập dữ liệu cũ đối soát 10/10, 0 dòng sửa lõi | `examples/order-desk-opensilk/` |
+| VTP-03 PoC lắp ghép OpenSilk | app độc lập trên tarball `v0.8.0-beta.10`, giữ UI từng byte (tới 2026-12-07; sau đó hai nhánh dùng chung màn đăng nhập, đăng xuất mặc định), nhập dữ liệu cũ đối soát 10/10, 0 dòng sửa lõi | `examples/order-desk-opensilk/` |
 | VTP-04 cổng chất lượng | 17 ca kiểm; bản gốc FAIL đúng 7 ca lỗi cài sẵn; hai nhánh đối chứng PASS | `scripts/lib/gate.mjs`, `docs/research/evidence/` |
 | VTP-05 tài liệu | một kịch bản sinh hướng dẫn + 5 ảnh thật; phát hiện lệch tài liệu; bằng chứng cũ bị từ chối | `scripts/lib/docs.mjs`, `examples/*/docs/manual/` |
 | VTP-06 gói thương mại | hộ chiếu sản phẩm; từ chối khi thiếu dữ kiện của chủ | `scripts/lib/passport.mjs` |
@@ -22,8 +22,8 @@ Ngày 2026-12-07. Người làm: phiên Claude theo brief `01-VIBE-TO-PRODUCTION
 |---|---|---|
 | `npm test` | 0 | 14 đạt, 0 trượt, 0 bỏ qua |
 | `vtp gate examples/legacy-order-desk/vtp/gates.json --allow-run yes` | 1 | FAIL (đúng thiết kế: 7 lỗi cài sẵn) |
-| `vtp gate examples/order-desk-preserve/vtp/gates.json --allow-run yes` | 0 | PASS: 16 PASS, 1 NOT_APPLICABLE |
-| `vtp gate examples/order-desk-opensilk/vtp/gates.json --allow-run yes` | 0 | PASS: 16 PASS, 1 NOT_APPLICABLE |
+| `vtp gate examples/order-desk-preserve/vtp/gates.json --allow-run yes` | 0 | PASS: 19 PASS, 1 NOT_APPLICABLE (AT-16…18 thêm 2026-12-07) |
+| `vtp gate examples/order-desk-opensilk/vtp/gates.json --allow-run yes` | 0 | PASS: 19 PASS, 1 NOT_APPLICABLE (AT-16…18 thêm 2026-12-07) |
 | `vtp provenance …/traceability.json` | 0 | 6 observed, 9 human-approved, 2 câu hỏi mở |
 | `vtp plan …/adoption-plan.json` | 0 | preserve: 2 KEEP, 2 ADAPT, đã duyệt (người duyệt là tác giả fixture) |
 | `clone-everything check …/business-doc.md` (bản clone `e557ae3`) | 0 | READY |
@@ -130,3 +130,15 @@ Không repo, nhánh, worktree, CLAIMS, PR hay bản phát hành nào khác bị 
   - Lỗi trên đường đi: lần so đầu em đọc nhầm báo cáo cũ. Nguyên nhân là `vtp gate` ghi báo cáo vào `vtp/.vtp/`, trong khi README, skill và hộ chiếu đọc ở `<app>/.vtp/`. Em đã sửa mặc định của gate theo đúng quy ước, có ca kiểm.
 - **Từ chối báo cáo cũ (2026-12-07):** `compare` tính lại digest mã nguồn của từng báo cáo. Nếu mã nguồn đã đổi, hoặc không tìm thấy mã nguồn, lệnh thoát mã 2; muốn bỏ qua phải ghi rõ `--allow-stale yes`. `npm test` 23/23.
   - Ca kiểm lần này em viết cùng lúc với mã, không chạy cho đỏ trước. Em đã ghi rõ điều này trong EXTERNAL-RESULTS.
+- **Vá khoá JWT, đăng nhập và đăng xuất mặc định (2026-12-07, theo yêu cầu chủ dự án):**
+  - RealWorld: bản vá `docs/research/external/realworld/fix-jwt-secret.patch` bỏ khoá mặc định `superSecret`. Thiếu `JWT_SECRET`, hoặc khoá ngắn hơn 32 ký tự, thì app không khởi động và nói rõ lý do. Bản clone không bị sửa: bản vá áp lúc build sandbox (`sandbox-fixed.compose.yml`, cổng `127.0.0.1:4421`). Ca H2 (token giả) từ FAIL sang PASS; hai ca mới H4, H5 (không khởi động khi thiếu khoá hoặc khoá ngắn) PASS. H1 vẫn FAIL như trước, do thân lỗi lệch đặc tả, không liên quan khoá. Chưa gửi upstream: việc này chủ dự án quyết.
+  - Bộ ca đăng nhập mặc định, thêm vào cả hai nhánh Order Desk:
+    - AT-16: đăng xuất thu hồi phiên ở máy chủ; dùng lại cookie cũ bị từ chối.
+    - AT-17: sai mật khẩu và người dùng không tồn tại nhận cùng một thông báo.
+    - AT-18: màn hình có form đăng nhập và nút đăng xuất.
+  - Chạy trước khi sửa: AT-16 và AT-18 FAIL ở cả hai nhánh, AT-17 vốn đã PASS. Sau khi sửa, cả hai nhánh PASS (19 PASS, 1 N/A), hướng dẫn sinh lại có thêm luồng "Đăng xuất". `vtp compare` giữa hai nhánh: giống cả 20 ca.
+  - Nhánh gia cố: thêm `/api/logout` và hạn phiên 8 giờ. Nhánh OpenSilk: `/api/logout` gọi `core.auth.logout` của lõi `v0.8.0-beta.10`; lõi thu hồi phiên thật (token cũ gửi lại bị 401), không sửa lõi.
+  - Màn đăng nhập theo bố cục trang đăng nhập ERP của open-ketoan: nền xanh đậm, thẻ trắng có biểu tượng, nút xanh full-width. Mã giao diện viết mới cho repo này (MIT); không chép mã open-ketoan (GPL). Lõi OpenSilk đăng nhập bằng `tenantCode` (Mã đơn vị), `email`, `password`; Order Desk một đơn vị nên form chỉ có tên đăng nhập và mật khẩu.
+  - Gate có thêm: `expect_output` cho ca lệnh, lưu và phát lại cookie (`save: cookie:sid`, `cookies`), `{{biến}}` trong kỳ vọng. `npm test` 25/25. Ca kiểm của gate được chạy đỏ trước trên server giả rồi mới xanh.
+  - Lỗi trên đường đi: em sửa chú thích `main.mjs` sau khi đã chạy cổng. `vtp compare` từ chối vì báo cáo cũ; em chạy lại cổng và sinh lại hướng dẫn.
+  - Còn mở: nhánh legacy chưa chạy với AT-16…18. Khung người dùng đầy đủ (tạo, khoá người dùng, đổi mật khẩu, nhiều đơn vị) nằm ở lõi OpenSilk; Order Desk chưa có màn hình cho phần đó.
