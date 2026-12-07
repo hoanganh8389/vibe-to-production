@@ -26,7 +26,7 @@ Repo cũ không phải mã bỏ đi. Đó là bản mô tả nghiệp vụ chín
 > - Làm chủ mã nguồn và dữ liệu.
 <!-- opensilk:value:end -->
 
-<!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau, rồi Dual Trust với bảng hai trục và trạng thái thật -->
+<!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau, Dual Trust giúp gì, bảng hai trục (chủ 2026-12-08: README không mang câu rào đón nội bộ) -->
 ## "Chạy được" chưa phải "tin dùng được"
 
 App chạy, demo đẹp. Rồi câu hỏi bắt đầu: mỗi quy tắc nghiệp vụ đã có nguồn và ca kiểm chưa? Máy chủ có thật sự từ chối thứ phải từ chối, hay chỉ màn hình chặn? Hướng dẫn có đúng phiên bản này không? Mỗi câu trên trang giới thiệu có bằng chứng không? AI trả lời "có" cho tất cả trong vài giây. Chỉ một lượt chạy thật mới trả lời được.
@@ -45,7 +45,7 @@ AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Như
 | Khôi phục hệ thống | Kiểm soát kế toán |
 | SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-**Trạng thái thật hôm nay:** trạng thái tin cậy của repo này là `unverified` trong [docs/geo.json](docs/geo.json), và khuôn báo cáo vẫn là bản nháp (`@0`), chưa phải báo cáo conformance của nền tảng: một cổng PASS ở đây là kết quả kiểm tại máy, không phải tuyên bố Dual Trust hay chứng nhận. Niềm tin là bằng chứng, không phải huy hiệu: trạng thái sống của từng phép kiểm nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận).
+VTP đưa app có sẵn của anh em qua cả hai cột: quy tắc nghiệp vụ có nguồn, người duyệt và ca kiểm đạt; việc từ chối được chứng minh qua HTTP chứ không chỉ trên màn hình; hướng dẫn đúng phiên bản này; mọi câu công bố có ca kiểm đạt đứng sau. Từng phép kiểm của lõi: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 ### Bốn trụ cột
 
@@ -82,7 +82,7 @@ Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợ
 - OWASP NodeGoat (`c5cb68a`) so với đáp án của chính nó: luật tĩnh tìm được 2/9 lỗ hổng, ca kiểm HTTP trong sandbox 7/8 ca kiểm được, gộp cả hai 8/9.
 - RealWorld Express API (`30b68e1`): một token ký bằng khoá dự phòng nằm trong mã nguồn được chấp nhận và mạo danh được người dùng; luật `fallback-secret` thêm sau đó bắt được lỗi này.
 - Fixture Order Desk: bản gốc FAIL ở các lỗi cài sẵn; bản gia cố tại chỗ PASS (19 PASS, 1 không áp dụng); bản recompose trên OpenSilk `v0.8.0-beta.10` PASS cùng 20 ca, dữ liệu cũ đối soát 10/10. Ca đăng nhập AT-16…18 thêm và chạy ngày 2026-12-07.
-- Kiểm tra tin cậy của lõi OpenSilk: **97 / 100**, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận), đo ngày 2026-12-07 trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+- Kiểm tra tin cậy của lõi OpenSilk: **97 / 100**, đạt 26 / 27 phép kiểm, đo ngày 2026-12-07 trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 <!-- opensilk:scoreboard:start -->
 ## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng

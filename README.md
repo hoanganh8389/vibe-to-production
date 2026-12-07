@@ -26,7 +26,7 @@ Your repository is not legacy code to be replaced. It is the most precise descri
 > - Own your code and your data.
 <!-- opensilk:value:end -->
 
-<!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, then Dual Trust with the two-axis table and the real status -->
+<!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, how Dual Trust helps, the two-axis table (owner 2026-12-08: no internal caveats in the README) -->
 ## "It works" is not "you can rely on it"
 
 The app runs and the demo looks good. Then the questions start: does each business rule have a source and a test? Does the server really refuse what it must, or only the screen? Does the manual describe this version? Is every sentence on the product page backed? An AI can answer "yes" to all of them in seconds. Only a run can.
@@ -45,7 +45,7 @@ AI can build a sales app very fast. But an app that runs is not necessarily corr
 | System recovery | Accounting controls |
 | SelfCheck & SelfFix | Basis for tax reports |
 
-**Real status today:** this repository's trust status is `unverified` in [docs/geo.json](docs/geo.json), and its report formats are drafts (`@0`), not platform conformance reports: a gate PASS here is a local check result, not a Dual Trust claim or a certificate. Trust is evidence, not a badge: the live status of every check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification).
+VTP puts your existing app through both columns: business rules with a source, an approver and a passing test; refusals proven over HTTP, not just on screen; a manual for this exact version; public claims backed by a passing check. Check by check for the core: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 ### Four pillars
 
@@ -82,7 +82,7 @@ Not included: staff training, initial data entry, bank/tax/shipping integrations
 - OWASP NodeGoat (`c5cb68a`) against its own answer key: static rules found 2 of 9 vulnerabilities, HTTP checks in a sandbox 7 of 8 testable, both together 8 of 9.
 - RealWorld Express API (`30b68e1`): a token signed with the fallback key in the source was accepted and impersonated a user; the `fallback-secret` rule added afterwards finds it.
 - Order Desk fixture: legacy FAIL on its planted defects; hardened in place PASS (19 PASS, 1 not applicable); recompose on OpenSilk `v0.8.0-beta.10` PASS on the same 20 checks, legacy data reconciled 10/10. Sign-in checks AT-16…18 added and run on 2026-12-07.
-- OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass (provisional, not a certificate), measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+- OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass, measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
