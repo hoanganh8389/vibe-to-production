@@ -61,7 +61,7 @@ Every app VTP hands over signs people in, signs them out for real, and shows bot
 | AT-18 | the screen has a sign-in form and a sign-out button |
 | (secret) | no signing key or session secret has a default value in the source: intake `fallback-secret`, plus a `command` check that the app refuses to start without the key |
 
-The default sign-in screen of the examples follows the layout of the OpenSilk ERP sign-in page: dark blue background, a white card with an icon, title and one line under it, the fields, one full-width button. It is written for this repository (MIT), not copied from open-ketoan (GPL). An app built on the OpenSilk core signs in with `tenantCode`, `email`, `password` and signs out through `core.auth.logout`.
+The sign-in and sign-out **screen** belongs to the OpenSilk core (`@bizcity/web-shell`, mockup u1 / u9; requested from lane I in open-silk PR #482). An app on the core uses that screen and writes none of its own. Until it ships, the examples carry a temporary screen: it follows the layout of the OpenSilk ERP sign-in page: dark blue background, a white card with an icon, title and one line under it, the fields, one full-width button. It is written for this repository (MIT), not copied from open-ketoan (GPL). An app built on the OpenSilk core signs in with `tenantCode`, `email`, `password` and signs out through `core.auth.logout`.
 
 Reference requirements by id (for example OWASP ASVS `v5.0.0-…`); do not paste standard text.
 

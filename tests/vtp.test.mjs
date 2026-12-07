@@ -359,8 +359,10 @@ test('static signals do not fire on the hardened app', () => {
 test('gate on the untouched legacy app: correct rules pass, every planted defect fails', { timeout: 60_000 }, async () => {
   const rep = await runGate(path.join(LEGACY, 'vtp', 'gates.json'), { allowRun: true });
   const s = by(rep);
-  for (const id of ['AT-01', 'AT-02', 'AT-03', 'AT-03B', 'AT-04', 'AT-05', 'AT-08']) assert.equal(s[id], 'PASS', id);
+  for (const id of ['AT-01', 'AT-02', 'AT-03', 'AT-03B', 'AT-04', 'AT-05', 'AT-08', 'AT-17']) assert.equal(s[id], 'PASS', id);
   for (const id of ['AT-06', 'AT-07', 'AT-09', 'AT-09S', 'AT-10', 'AT-11', 'AT-12']) assert.equal(s[id], 'FAIL', id);
+  // Not planted: the legacy app has no sign-out. The default sign-in set finds it.
+  for (const id of ['AT-16', 'AT-18']) assert.equal(s[id], 'FAIL', id);
   assert.equal(s['AT-13'], 'NOT_APPLICABLE');
   assert.equal(rep.verdict, 'FAIL');
   assert.equal(rep.run.where, process.env.CI ? 'CI' : 'LOCAL');

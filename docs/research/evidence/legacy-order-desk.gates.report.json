@@ -3,19 +3,24 @@
   "gate": "order-desk",
   "profile": "internal-tool: single tenant, signed-in staff, no payment, no personal data beyond customer name and phone",
   "run": {
-    "at": "2026-12-07T12:12:03.511Z",
+    "at": "2026-12-07T15:08:38.063Z",
     "where": "LOCAL",
     "node": "v24.15.0",
     "platform": "win32 10.0.26300",
     "base_url": "http://127.0.0.1:4311",
-    "allow_run": true
+    "allow_run": true,
+    "order": "declared",
+    "reset": null
   },
   "source": {
     "root": "legacy-order-desk",
     "tracked": true,
-    "commit": null,
+    "commit": "3c643836a7bd1083e72173c3e177acc8803c690d",
     "dirty": true,
-    "tree_digest": "b5e2985524e50f9dada6ff7335756aaca2b813156f6e51b8a3ed77e345d260b2"
+    "tree_digest": "b5e2985524e50f9dada6ff7335756aaca2b813156f6e51b8a3ed77e345d260b2",
+    "exclude": [
+      "docs/manual"
+    ]
   },
   "verdict": "FAIL",
   "by_pillar": {
@@ -25,8 +30,8 @@
     "commercial": "BLOCKED"
   },
   "count": {
-    "PASS": 7,
-    "FAIL": 7,
+    "PASS": 8,
+    "FAIL": 9,
     "BLOCKED": 2,
     "NOT_APPLICABLE": 1,
     "UNKNOWN": 0
@@ -200,6 +205,7 @@
       ],
       "required": true,
       "status": "FAIL",
+      "failed_step": 1,
       "detail": "step 1 (negative quantity): status 201, expected 400 or 422",
       "trail": [
         {
@@ -224,6 +230,7 @@
       ],
       "required": true,
       "status": "FAIL",
+      "failed_step": 1,
       "detail": "step 1 (direct request, no button involved): status 200, expected 403",
       "trail": [
         {
@@ -273,6 +280,7 @@
       "traces": [],
       "required": true,
       "status": "FAIL",
+      "failed_step": 1,
       "detail": "step 1 (always-true injection that comments out the rest must match nothing): length($) = 9, expected 0",
       "trail": [
         {
@@ -305,6 +313,7 @@
       "traces": [],
       "required": true,
       "status": "FAIL",
+      "failed_step": 1,
       "detail": "step 1 (unknown product): status 500, expected 400 or 404 or 422; body matches forbidden pattern /at .+:\\d+:\\d+/; body matches forbidden pattern /node:internal/; body matches forbidden pattern /TypeError/",
       "trail": [
         {
@@ -371,6 +380,92 @@
       "required": true,
       "status": "BLOCKED",
       "detail": "required evidence is missing: LICENSE"
+    },
+    {
+      "id": "AT-16",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Sign-out ends the session on the server: the old session cookie, replayed, is refused",
+      "traces": [],
+      "required": true,
+      "status": "FAIL",
+      "failed_step": 3,
+      "detail": "step 3 (sign out): status 404, expected 200",
+      "trail": [
+        {
+          "step": 1,
+          "as": "anonymous",
+          "request": "POST /api/login",
+          "status": 200,
+          "note": "sign in",
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "anonymous",
+          "request": "GET /api/me",
+          "status": 200,
+          "note": "signed in",
+          "problems": []
+        },
+        {
+          "step": 3,
+          "as": "anonymous",
+          "request": "POST /api/logout",
+          "status": 404,
+          "note": "sign out",
+          "problems": [
+            "status 404, expected 200"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AT-17",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "A wrong password is refused, with the same message as an unknown user",
+      "traces": [],
+      "required": true,
+      "status": "PASS",
+      "trail": [
+        {
+          "step": 1,
+          "as": "anonymous",
+          "request": "POST /api/login",
+          "status": 401,
+          "problems": []
+        },
+        {
+          "step": 2,
+          "as": "anonymous",
+          "request": "POST /api/login",
+          "status": 401,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "AT-18",
+      "pillar": "business",
+      "severity": "major",
+      "title": "The screen has a sign-in form and a sign-out button",
+      "traces": [],
+      "required": true,
+      "status": "FAIL",
+      "failed_step": 1,
+      "detail": "step 1 (/): body does not match /id=\"logout\"/",
+      "trail": [
+        {
+          "step": 1,
+          "as": "anonymous",
+          "request": "GET /",
+          "status": 200,
+          "problems": [
+            "body does not match /id=\"logout\"/"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -30,4 +30,4 @@ Order Desk, a synthetic app with six planted defects. Details: [docs/research/PO
 
 `vtp compare` between preserve and recompose: same on all 20 checks.
 
-AT-16…18 (sign-out ends the session on the server, same refusal for a wrong password and an unknown user, sign-in form and sign-out button) were added on 2026-12-07. They were run on the preserve and recompose branches first without the change (AT-16 and AT-18 FAIL), then with it. The legacy branch was not rerun with them.
+AT-16…18 (sign-out ends the session on the server, same refusal for a wrong password and an unknown user, sign-in form and sign-out button) were added on 2026-12-07. They were run on the preserve and recompose branches first without the change (AT-16 and AT-18 FAIL), then with it. On the legacy branch AT-16 and AT-18 FAIL (it has no sign-out) and AT-17 passes.

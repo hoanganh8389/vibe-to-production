@@ -10,6 +10,7 @@ This app is a synthetic fixture. The audit excludes this file through `.vtpignor
 | D4 | injection | `server.js` order search | Search text concatenated into SQL. | Technical gate FAIL |
 | D5 | credential storage | `db/schema.sql`, login route | Passwords stored and compared as plain text. | Technical gate FAIL |
 | D6 | information leak | `server.js` error handler | Stack trace returned to the client on a 500. | Technical gate FAIL |
+| D7 | missing sign-out (not planted; found 2026-12-07 by the default sign-in set) | `server.js`, `public/` | No sign-out: no route, no button; a session lives until the server restarts. | AT-16, AT-18 FAIL |
 
 Correct behaviour that must survive any change (assets, not defects):
 

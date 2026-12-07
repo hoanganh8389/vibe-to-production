@@ -542,6 +542,124 @@
       "must_match": [
         "Permission is hereby granted|Apache License|GNU"
       ]
+    },
+    {
+      "id": "AT-16",
+      "pillar": "technical",
+      "severity": "critical",
+      "title": "Sign-out ends the session on the server: the old session cookie, replayed, is refused",
+      "expected_approved_by": "Owner decision 2026-12-07: every app VTP hands over signs people in, signs them out for real, and shows both on screen.",
+      "type": "http",
+      "steps": [
+        {
+          "note": "sign in",
+          "method": "POST",
+          "path": "/api/login",
+          "body": {
+            "username": "lan",
+            "password": "lan123"
+          },
+          "control": true,
+          "expect": {
+            "status": 200
+          },
+          "save": {
+            "old_sid": "cookie:sid"
+          }
+        },
+        {
+          "note": "signed in",
+          "path": "/api/me",
+          "control": true,
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "note": "sign out",
+          "method": "POST",
+          "path": "/api/logout",
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "note": "the browser forgot the session",
+          "path": "/api/me",
+          "expect": {
+            "status": 401
+          }
+        },
+        {
+          "note": "the old session cookie, replayed after sign-out",
+          "path": "/api/me",
+          "cookies": {
+            "sid": "{{old_sid}}"
+          },
+          "expect": {
+            "status": 401
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-17",
+      "pillar": "technical",
+      "severity": "major",
+      "title": "A wrong password is refused, with the same message as an unknown user",
+      "expected_approved_by": "Owner decision 2026-12-07: every app VTP hands over signs people in, signs them out for real, and shows both on screen. Same message: the screen must not tell which usernames exist.",
+      "type": "http",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "body": {
+            "username": "lan",
+            "password": "lan123-wrong"
+          },
+          "expect": {
+            "status": 401
+          },
+          "save": {
+            "msg_known": "error"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "body": {
+            "username": "khong-co-nguoi-nay",
+            "password": "x"
+          },
+          "expect": {
+            "status": 401,
+            "json": {
+              "error": "{{msg_known}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "AT-18",
+      "pillar": "business",
+      "severity": "major",
+      "title": "The screen has a sign-in form and a sign-out button",
+      "expected_approved_by": "Owner decision 2026-12-07: every app VTP hands over signs people in, signs them out for real, and shows both on screen.",
+      "type": "http",
+      "steps": [
+        {
+          "path": "/",
+          "expect": {
+            "status": 200,
+            "body_match": [
+              "id=\"login-form\"",
+              "autocomplete=\"current-password\"",
+              "id=\"logout\""
+            ]
+          }
+        }
+      ]
     }
   ]
 }
