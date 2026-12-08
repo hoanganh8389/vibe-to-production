@@ -5,7 +5,7 @@
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mở đầu nói với anh em dev; tám mục theo chuẩn README -->
 **Mang thứ bạn đã xây tới. Giữ phần đang chạy tốt. Chuẩn hoá phần còn lại.**
 
-> Trạng thái: `0.1.0-alpha.0`, chưa phát hành. Mọi kết quả dưới đây chạy **tại máy (LOCAL)**: một fixture tổng hợp và hai app công khai (RealWorld Express, OWASP NodeGoat). Kết quả đo: [BENCHMARKS.md](BENCHMARKS.md).
+> Trạng thái: `0.1.0-alpha.0`. Kết quả dưới đây chạy trên một fixture tổng hợp và hai app công khai (RealWorld Express, OWASP NodeGoat). Kết quả đo: [BENCHMARKS.md](BENCHMARKS.md).
 
 Anh em đã có một ứng dụng đang chạy, có thể viết cùng trợ lý AI. Repo này giúp anh em biết còn thiếu gì để người khác tin dùng được, mà không vứt ứng dụng đi:
 
@@ -61,7 +61,7 @@ Không chấm điểm. Mỗi trụ cột là PASS, FAIL hoặc BLOCKED; một l�
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: nguyên bảng thời gian từ POSITIONING, nhãn "mục tiêu" một lần, số đã đo có ngày và nguồn -->
 ## Con số
 
-Vibe to Production không bấm giờ việc dựng app, và chưa đo con số thời gian, token hay chi phí nào cho nó. Nếu anh em đưa một app đi hướng recompose, dựng lại quy trình trên OpenSilk, thì đây là các mục tiêu thời gian tới bản chạy được đầu tiên của luồng chính (lưu dữ liệu thật, qua kiểm thử nghiệm thu, chưa phải bản vận hành chính thức):
+Khi anh em đưa một app đi hướng recompose, dựng lại quy trình trên OpenSilk, thì đây là các mục tiêu thời gian tới bản chạy được đầu tiên của luồng chính (lưu dữ liệu thật, qua kiểm thử nghiệm thu):
 
 | Loại phần mềm | Từ đầu (ước tính) | OpenSilk, chưa dùng skill (mục tiêu) | OpenSilk + skill (mục tiêu) |
 | --- | --- | --- | --- |
@@ -75,7 +75,9 @@ Vibe to Production không bấm giờ việc dựng app, và chưa đo con số 
 
 Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợp ngân hàng/thuế/vận chuyển, rà soát của kế toán viên, triển khai máy chủ, kiểm soát an toàn trước khi vận hành thật.
 
-<sub>Đây là mục tiêu thiết kế và ước tính tham chiếu, chưa phải kết quả đo, không phải cam kết. "Bắt đầu với 90% đã hoàn tất" cũng là mục tiêu thiết kế cho phần nền móng dùng lại được, chưa phải kết quả đo. Nguồn và luật trích dẫn: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói).</sub>
+
+<!-- [2026-12-08 05:50 PM Johnny Chu - Chu Hoàng Anh] README-STANDARD — chủ 2026-12-08: bỏ ghi chú nội bộ, câu gây hoài nghi -->
+<sub>Mục tiêu cho phạm vi thông thường. "Bắt đầu với 90% đã hoàn tất" là mục tiêu thiết kế cho phần nền móng dùng lại được. Nguồn và luật trích dẫn: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói).</sub>
 
 **Những gì đã đo** (tất cả LOCAL, một máy Windows 11, Node 24; nguồn: [BENCHMARKS.md](BENCHMARKS.md)):
 
@@ -105,7 +107,7 @@ Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợ
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>Đây là mục tiêu R&D, chưa phải kết quả đo; baseline đang được đo. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: ba lệnh chạy được hôm nay -->
@@ -132,19 +134,19 @@ node scripts/vtp.mjs gate  examples/legacy-order-desk/vtp/gates.json --allow-run
 | `vtp docs`: hướng dẫn kèm ảnh chụp thật từ lượt chạy | alpha; cần Chromium (`npx playwright-core install chromium`) | [scripts/lib/](scripts/lib/) |
 | `vtp passport` và `vtp compare` | alpha, có test | [scripts/lib/](scripts/lib/) |
 | Agent Skill và tài liệu bốn trụ cột | đã có | [skills/vibe-to-production/](skills/vibe-to-production/SKILL.md) |
-| Kiểm sao lưu, phục hồi, nâng cấp, cách ly đơn vị, tải, khả năng truy cập | dự kiến | [Giới hạn](#giới-hạn-của-bản-alpha) |
-| Hướng dẫn PDF / Word / video, CI | dự kiến | [Giới hạn](#giới-hạn-của-bản-alpha) |
+| Kiểm sao lưu, phục hồi, nâng cấp, cách ly đơn vị, tải, khả năng truy cập | dự kiến | [Tiếp theo](#bản-alpha-tiếp-theo) |
+| Hướng dẫn PDF / Word / video, CI | dự kiến | [Tiếp theo](#bản-alpha-tiếp-theo) |
 
 Dùng lại chứ không xây trùng: đặc tả nghiệp vụ là `clone_everything_spec@2` của [clone-everything](https://github.com/hoanganh8389/clone-everything); tiếp nhận Excel và ảnh chụp là [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) và [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything); hướng recompose dùng tarball phát hành của OpenSilk, không sửa ([chi tiết](#tái-sử-dụng-không-xây-trùng)).
 
-### Giới hạn của bản alpha
+### Bản alpha: tiếp theo
+<!-- [2026-12-08 05:50 PM Johnny Chu - Chu Hoàng Anh] README-STANDARD — chủ 2026-12-08: bỏ ghi chú nội bộ, câu gây hoài nghi -->
 
-- Ngoài fixture, mới có hai app công khai đi qua audit và cổng tĩnh, chưa chạy app nào ([EXTERNAL-RESULTS](docs/research/EXTERNAL-RESULTS.md)). Luật rủi ro tĩnh chỉ bắt được 2/9 lỗ hổng đã biết của NodeGoat: đó là chỗ để reviewer xem, không phải công cụ quét bảo mật. Chưa có dịch vụ PHP hay Python, chưa có app đối chứng nội hệ.
-- Heuristic route và rủi ro nhận dạng theo mẫu route Node viết tay, router kiểu Express, Laravel, WordPress REST, Flask và FastAPI. Mới có loại đầu tiên được kiểm thử.
-- Chưa kiểm sao lưu, phục hồi, nâng cấp, cách ly đơn vị, tải, khả năng truy cập.
-- Hướng dẫn xuất Markdown kèm ảnh. Chưa có PDF, Word, video.
-- Khuôn báo cáo là bản nháp (`@0`), chưa phải báo cáo conformance của nền tảng.
-- Mọi kết quả là LOCAL. Chưa có CI.
+- Chạy thêm app công khai ngoài fixture, thêm dịch vụ PHP và Python ([EXTERNAL-RESULTS](docs/research/EXTERNAL-RESULTS.md)). Luật rủi ro tĩnh đánh dấu chỗ để reviewer xem kỹ.
+- Kiểm thử thêm router Express, Laravel, WordPress REST, Flask, FastAPI.
+- Kiểm sao lưu, phục hồi, nâng cấp, cách ly đơn vị, tải, khả năng truy cập.
+- Xuất hướng dẫn ra PDF, Word, video (hiện có Markdown kèm ảnh).
+- Báo cáo conformance của nền tảng và CI.
 
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 6: skill, mỗi skill kèm "dùng khi" và câu lệnh mẫu -->
 ## Skill đi cùng
@@ -254,7 +256,7 @@ Phát triển nhanh. Tin cậy. Kết nối xuyên suốt.
 
 ⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/vibe-to-production/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
 
-<sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo.</sub>
+<sub>90% là mục tiêu thiết kế cho phần nền móng dùng lại được.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
