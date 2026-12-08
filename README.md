@@ -5,7 +5,7 @@
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — opening talks to developers; eight sections of the README standard -->
 **Bring what you've built. Keep what works. Standardize the rest.**
 
-> Status: `0.1.0-alpha.0`, not released. Every result below was run **locally**: a synthetic fixture and two public apps (RealWorld Express, OWASP NodeGoat). Measured results: [BENCHMARKS.md](BENCHMARKS.md).
+> Status: `0.1.0-alpha.0`. Results below run on a synthetic fixture and two public apps (RealWorld Express, OWASP NodeGoat). Measured results: [BENCHMARKS.md](BENCHMARKS.md).
 
 Vibe coding business applications gets you an app that works. You built one, perhaps with an AI assistant. This repository helps you find out what stands between "it works" and "someone else can rely on it", without throwing the app away:
 
@@ -61,7 +61,7 @@ There is no score. Each pillar is PASS, FAIL or BLOCKED, and one critical failur
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: whole time table from POSITIONING, target label once, measured numbers with date and source -->
 ## Numbers
 
-Vibe to Production does not time a build, and no time, token or cost figure has been measured for it. If you take an app down the recompose route and rebuild its workflow on OpenSilk, these are the time-to-working-version targets for the main workflow (real persistence, acceptance tests passing, not production-ready):
+When you take an app down the recompose route and rebuild its workflow on OpenSilk, these are the time-to-working-version targets for the main workflow (real persistence, acceptance tests passing):
 
 | Software | From scratch (estimate) | OpenSilk, no skill (target) | OpenSilk + skill (target) |
 | --- | --- | --- | --- |
@@ -75,7 +75,9 @@ Vibe to Production does not time a build, and no time, token or cost figure has 
 
 Not included: staff training, initial data entry, bank/tax/shipping integrations, accountant review, server deployment, safety controls before real operations.
 
-<sub>These are design targets and reference estimates, not measured results and not a guarantee. "Start with 90% done" is likewise a design target for the reusable foundation, not a measured result. Source and rules: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how).</sub>
+
+<!-- [2026-12-08 05:50 PM Johnny Chu - Chu Hoàng Anh] README-STANDARD — chủ 2026-12-08: bỏ ghi chú nội bộ, câu gây hoài nghi -->
+<sub>Targets for a typical scope. "Start with 90% done" is our design target for the reusable foundation. Source and rules: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how).</sub>
 
 **Measured so far** (all LOCAL, one Windows 11 machine, Node 24; source: [BENCHMARKS.md](BENCHMARKS.md)):
 
@@ -105,7 +107,7 @@ Not included: staff training, initial data entry, bank/tax/shipping integrations
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: three commands that run today -->
@@ -281,7 +283,7 @@ One Business Document. One App. 10 Minutes.
 
 ⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/vibe-to-production/issues) — Built in the open by the OpenSilk maintainers.
 
-<sub>The 90% figure is a design target, not a measured result.</sub>
+<sub>90% is our design target for the reusable foundation.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
