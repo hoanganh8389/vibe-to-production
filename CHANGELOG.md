@@ -6,6 +6,7 @@ First public working tree. Nothing has been released or published to a registry.
 
 ### Added
 
+- Skill: when the user wants something outside its workflows, choose the route with [AgentLess](https://github.com/hoanganh8389/agentless-skill) (pinned commit, `v0.1.0-experimental.3`). The normal workflow is unchanged and reads nothing extra. <!-- [2026-12-12 11:05 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS-PILOT -->
 - `vtp audit`: read-only intake and evidence index. Secret values are redacted to a fingerprint, text that addresses an agent is flagged as data, and nothing from the target is executed. Includes the rule `fallback-secret`.
 - `vtp provenance`, `vtp plan`: traceability sidecar for a clone-everything business document, and an adoption plan with KEEP / ADAPT / CONNECT / REPLACE / EXTEND decisions.
 - `vtp gate`: fail-closed gates over four pillars.
