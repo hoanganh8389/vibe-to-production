@@ -13,7 +13,8 @@
   "intents": [
     "production-readiness-for-ai-built-apps",
     "acceptance-testing-of-existing-apps",
-    "vibe-coding-to-production"
+    "vibe-coding-to-production",
+    "less-rebuilding"
   ],
   "foundations": [
     { "entity_id": "opensilk", "version": null }
