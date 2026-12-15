@@ -2,6 +2,8 @@
 
 ## [Unreleased] — 0.1.0-alpha.0
 
+- Skill: the pinned AgentLess commit is now v0.1.1 (`94f4d4b`), which adds how to read business rules written as Silk Threads. The normal workflow is unchanged. <!-- [2026-12-15 04:14 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-06 -->
+
 First public working tree. Nothing has been released or published to a registry.
 
 ### Added
