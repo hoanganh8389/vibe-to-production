@@ -17,7 +17,7 @@ Anh em đã có một ứng dụng đang chạy, có thể viết cùng trợ l�
 Repo cũ không phải mã bỏ đi. Đó là bản mô tả nghiệp vụ chính xác nhất đang có. Quyết định mặc định cho mọi tài sản là GIỮ. Anh em vẫn làm chủ phần mã đã bỏ công viết, không tốn token nhờ AI viết lại thứ đang chạy tốt, và đóng gói bản ứng viên phát hành từ bằng chứng chứ không từ lời hứa.
 
 <!-- opensilk:campaign:start -->
-<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.vi.svg" alt="Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn." width="720"></a></p>
+<p align="center"><a href="https://github.com/hoanganh8389/awesome-kill-saas"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.vi.svg" alt="Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn." width="720"></a></p>
 
 **Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn.**
 
@@ -267,7 +267,7 @@ MIT cho repo này. `examples/order-desk-opensilk` liên kết lõi OpenSilk nên
 <!-- opensilk:footer:start -->
 ---
 
-## [Bỏ SaaS chỉ trong 10 phút](https://github.com/hoanganh8389/open-silk)
+## [Bỏ SaaS chỉ trong 10 phút](https://github.com/hoanganh8389/awesome-kill-saas)
 
 **90% đã xong, nếu bạn muốn.**
 
