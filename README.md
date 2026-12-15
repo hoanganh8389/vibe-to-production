@@ -17,9 +17,9 @@ Vibe coding business applications gets you an app that works. You built one, per
 Your repository is not legacy code to be replaced. It is the most precise description of your business that exists. The default decision for every asset is KEEP. You stay in control of the code you already paid for, you don't spend tokens asking an AI to rewrite what already works, and you package a release candidate from evidence instead of from promises.
 
 <!-- opensilk:campaign:start -->
-<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% already done. If you want. Built for ownership. Powered by reuse. Verified by evidence." width="720"></a></p>
+<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% done. If you want." width="720"></a></p>
 
-**KILL SAAS NOW. 10 minutes. 90% already done. If you want.** Built for ownership. Powered by reuse. Verified by evidence.
+**KILL SAAS NOW. 10 minutes. 90% done. If you want.**
 
 **Kill one SaaS. Own your business.**
 
@@ -294,7 +294,7 @@ MIT for this repository. `examples/order-desk-opensilk` links the OpenSilk core 
 
 ## [KILL SAAS NOW](https://github.com/hoanganh8389/open-silk)
 
-**10 minutes. 90% already done. If you want.**
+**10 minutes. 90% done. If you want.**
 
 Kill one SaaS. Own your business.
 
@@ -310,8 +310,6 @@ Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
 ⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/vibe-to-production/issues) — Built in the open by the OpenSilk maintainers.
-
-<sub>Built for ownership. Powered by reuse. Verified by evidence.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
