@@ -26,7 +26,7 @@ Your repository is not legacy code to be replaced. It is the most precise descri
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 <sub>Kill means ending a subscription by choice, after you migrate, back up and accept the result. Keep your SaaS if it is the right choice.</sub>
 <!-- opensilk:campaign:end -->
@@ -36,15 +36,15 @@ Your repository is not legacy code to be replaced. It is the most precise descri
 >
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
-> - **Less Rebuilding:** reuse the OpenSilk foundation.
+> - **Less Rebuilding:** reuse the Open Backend foundation.
 > - **Less Rewriting:** reuse capabilities from Open BA.
 > - **Less Rediscovery:** reuse business knowledge through Silk Threads.
 >
 > **This repo — Less Rebuilding:** acceptance gates for an app you already built.
 >
-> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — The open-source Neuralese framework for accumulating real-world business expertise for AI-built, accounting-connected software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
+> **Open Backend — An open-source, self-hostable, experience-driven backend for developers and AI agents.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, how Dual Trust helps, the two-axis table (owner 2026-12-08: no internal caveats in the README) -->
@@ -54,9 +54,9 @@ The app runs and the demo looks good. Then the questions start: does each busine
 
 ### Why Dual Trust
 
-AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. OpenSilk calls the answer Dual Trust: a **technical standard** from OpenSilk Core and a **business standard** from Business Specs + Open-Kế Toán. Vibe to Production measures an existing app against the same two axes; on the recompose route the app moves onto that foundation.
+AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. Open Backend calls the answer Dual Trust: a **technical standard** from Open Backend Core and a **business standard** from Business Specs + Open-Kế Toán. Vibe to Production measures an existing app against the same two axes; on the recompose route the app moves onto that foundation.
 
-| Technical Trust (OpenSilk Core) | Business Trust (Business Specs + Open-Kế Toán) |
+| Technical Trust (Open Backend Core) | Business Trust (Business Specs + Open-Kế Toán) |
 | --- | --- |
 | Security | Business standards |
 | Data integrity | Correct stock figures |
@@ -82,9 +82,9 @@ There is no score. Each pillar is PASS, FAIL or BLOCKED, and one critical failur
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: whole time table from POSITIONING, target label once, measured numbers with date and source -->
 ## Numbers
 
-When you take an app down the recompose route and rebuild its workflow on OpenSilk, these are the time-to-working-version targets for the main workflow (real persistence, acceptance tests passing):
+When you take an app down the recompose route and rebuild its workflow on Open Backend, these are the time-to-working-version targets for the main workflow (real persistence, acceptance tests passing):
 
-| Software | From scratch (estimate) | OpenSilk, no skill (target) | OpenSilk + skill (target) |
+| Software | From scratch (estimate) | Open Backend, no skill (target) | Open Backend + skill (target) |
 | --- | --- | --- | --- |
 | Business accounting | 4–8 weeks | 1–2 weeks | 1–3 days |
 | Inventory management | 2–4 weeks | 3–5 days | 4–8 hours |
@@ -128,7 +128,7 @@ Not included: staff training, initial data entry, bank/tax/shipping integrations
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [Open Backend Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:12 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: three commands that run today -->
@@ -158,7 +158,7 @@ node scripts/vtp.mjs gate  examples/legacy-order-desk/vtp/gates.json --allow-run
 | Backup, restore, upgrade, tenant isolation, load and accessibility checks | planned | [Limits](#limits-of-this-alpha) |
 | PDF / Word / video manual, CI | planned | [Limits](#limits-of-this-alpha) |
 
-It reuses instead of rebuilding: the business specification is [clone-everything](https://github.com/hoanganh8389/clone-everything)'s `clone_everything_spec@2`; Excel and screenshot intake are [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) and [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything); the recompose route uses OpenSilk release tarballs unchanged ([details](#what-this-repository-reuses-instead-of-rebuilding)).
+It reuses instead of rebuilding: the business specification is [clone-everything](https://github.com/hoanganh8389/clone-everything)'s `clone_everything_spec@2`; Excel and screenshot intake are [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) and [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything); the recompose route uses Open Backend release tarballs unchanged ([details](#what-this-repository-reuses-instead-of-rebuilding)).
 
 ### Limits of this alpha
 
@@ -175,13 +175,13 @@ It reuses instead of rebuilding: the business specification is [clone-everything
 | Skill | Use it when | Try |
 | --- | --- | --- |
 | [vibe-to-production](skills/vibe-to-production/SKILL.md) (this repo) | you already built an app, with or without AI, and want evidence someone else can rely on it | "Audit this app with vibe-to-production, then run the gate and show me what fails." |
-| [clone-everything](https://github.com/hoanganh8389/clone-everything) | the recompose route: rebuild the app's workflow from a one-page business document on OpenSilk | "Build the app in business-doc.md with the clone-everything skill. Plan first." |
+| [clone-everything](https://github.com/hoanganh8389/clone-everything) | the recompose route: rebuild the app's workflow from a one-page business document on Open Backend | "Build the app in business-doc.md with the clone-everything skill. Plan first." |
 | [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | part of the business still lives in a spreadsheet | "Turn sales.xlsx into an app. Show me the business document and the open questions first." |
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | the system you want to replace is rented software you only see as screens | "Rebuild the software in ./screenshots as my own app with the screenshot-to-anything skill." |
-| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every OpenSilk skill in your agent at once | `npx skills add hoanganh8389/opensilk-skills` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every Open Backend skill in your agent at once | `npx skills add hoanganh8389/opensilk-skills` |
 
 <!-- opensilk:ecosystem:start -->
-## OpenSilk ecosystem
+## Open Backend ecosystem
 
 | Repo | Role | Reduces |
 | --- | --- | --- |
@@ -200,7 +200,7 @@ It reuses instead of rebuilding: the business specification is [clone-everything
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | A Claude artifact link → a web page that remembers and shares | Less Rewriting |
 | **vibe-to-production** (this repo) | The app you built with AI → evidence it is ready for production | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, OpenSilk only when needed (experimental) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, Open Backend only when needed (experimental) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Foundation for accounting-connected business software, the part you do not rebuild (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) | Less Rediscovery |
@@ -276,7 +276,7 @@ Moving to another stack is one option among four routes, and it has to earn its 
 | preserve | harden the app where it is |
 | connect | leave a system running and connect to it through a contract |
 | refactor | replace foundation parts one at a time |
-| recompose | keep the screen and the rules, put them on a shared foundation such as [OpenSilk](https://github.com/hoanganh8389/open-silk) |
+| recompose | keep the screen and the rules, put them on a shared foundation such as [Open Backend](https://github.com/hoanganh8389/open-silk) |
 
 The fixture was taken down two of these routes and measured: [docs/research/POC-RESULTS.md](docs/research/POC-RESULTS.md). Both pass the same 20 checks with the same screen. The original screen was kept unchanged through the comparison; on 2026-12-07 both branches got the default sign-in and sign-out screen, and the three checks for it. For that small scope, hardening in place was the cheaper correct answer; the page says when the other route wins.
 
@@ -284,14 +284,14 @@ The fixture was taken down two of these routes and measured: [docs/research/POC-
 
 - **Business specification:** [clone-everything](https://github.com/hoanganh8389/clone-everything)'s `clone_everything_spec@2`. VTP writes a business document and calls that tool; it adds a provenance sidecar and nothing else. Verified from a local clone at commit `e557ae3`.
 - **Excel and screenshot intake:** [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything), [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything).
-- **Foundation for the recompose route:** OpenSilk release tarballs, unchanged.
+- **Foundation for the recompose route:** Open Backend release tarballs, unchanged.
 - **Handoff, testing and learning rules:** [bizcity-platform](https://github.com/hoanganh8389/bizcity-platform) standards.
 
 Details and decisions: [ECOSYSTEM-AUDIT](docs/research/ECOSYSTEM-AUDIT.md), [TOOL-DECISIONS](docs/research/TOOL-DECISIONS.md), [ADR-0001](docs/adr/0001-reuse-not-rebuild.md).
 
 ## License
 
-MIT for this repository. `examples/order-desk-opensilk` links the OpenSilk core and is GPL-2.0-or-later; see its `LICENSE`.
+MIT for this repository. `examples/order-desk-opensilk` links the Open Backend core and is GPL-2.0-or-later; see its `LICENSE`.
 
 <!-- opensilk:footer:start -->
 ---
@@ -305,15 +305,15 @@ Kill one SaaS. Own your business.
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Start with 90% done. Aim for up to 90% fewer AI tokens.
 
 Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/vibe-to-production/issues) — Built in the open by the OpenSilk maintainers.
+⭐ [Star Open Backend on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/vibe-to-production/issues) — Built in the open by the Open Backend maintainers.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->

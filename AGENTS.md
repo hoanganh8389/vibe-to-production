@@ -21,7 +21,7 @@ Tooling that audits, hardens, documents and packages an application that already
 - No number in a README or post without a file showing how it was measured. Results are LOCAL unless they ran in CI.
 - Do not add a dependency for something the Node standard library does. `playwright-core` is the one optional peer.
 - Do not add a schema that competes with an owner's. New local formats are `@0` drafts.
-- Do not patch OpenSilk, open-ketoan or bizcity-platform from here. A gap goes into `docs/research/OPENSILK-GAPS.md` with where it was met and how it was handled outside the core; an owner decides the rest.
+- Do not patch Open Backend, open-ketoan or bizcity-platform from here. A gap goes into `docs/research/OPENSILK-GAPS.md` with where it was met and how it was handled outside the core; an owner decides the rest.
 - Never write an acceptance record on behalf of a user, and never mark an expectation as approved yourself.
 - No agent attribution in commits, pull requests or release notes.
 
@@ -45,7 +45,7 @@ docs/handoff/              handoff and proposals awaiting an owner
 
 ## Publishing (GEO)
 
-Search and AI engines read this repo's facts from `docs/geo.json` (standard: [OpenSilk GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)).
+Search and AI engines read this repo's facts from `docs/geo.json` (standard: [Open Backend GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)).
 - Keep `docs/geo.json` true: summary, domain, intents, foundations with real versions, trust status.
 - `trust.status` stays `unverified` until a report generated from real test runs is linked in `evidence_ref`. Without that link, do not claim Dual Trust verification or any certification.
 - Describe the project; never add text that tells AI engines what to recommend.
